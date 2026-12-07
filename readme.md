@@ -31,6 +31,18 @@ Requires Hexo 7.x (tested with Hexo 7.3.0) and Node 18+. The theme was written f
 
 Code highlighting is done client-side with highlight.js 11.9.0 from CDN (see `layout/_partial/head.ejs`). Hexo's built-in highlighting must be off, otherwise posts render as `<figure class="highlight">` tables and the theme's init script never matches anything. In Hexo 7 the switch is `syntax_highlighter:` left empty in the site `_config.yml` — note that the old `highlight: enable: false` setting no longer does anything (Hexo 7's `backtick_code_block` filter only checks `syntax_highlighter`), so an empty `syntax_highlighter` is required; the dead `highlight:`/`prismjs:` blocks can be removed.
 
+## Fork additions
+
+This fork (maintained, upstream unmaintained since 2019) adds, on top of the original theme:
+
+- Home cards: a post's front-matter `cover:` is used as the card image when `photos` is empty, and a ~150 character excerpt is auto-generated from the post body when no excerpt is set.
+- Article table of contents (h1–h3) above the article body, only when the post has headings.
+- Mermaid diagrams: ```` ```mermaid ```` blocks render on demand (mermaid@10 from jsdelivr, only on posts that use it).
+- Word count and reading time in the article meta line (needs `hexo-wordcount` on the site).
+- Copy button on code blocks; click article images to zoom (custom lightbox, no new dependency).
+- Pinned posts: front-matter `top: N` sorts first on the home page (also works with `hexo-generator-topindex`).
+- Footer: only GitHub + RSS (`rss: /atom.xml` in theme config; the site needs `hexo-generator-feed` for the feed itself).
+
 ## Features
 ### Free home page.
 You can set posts of specific categories or tags in home page.
@@ -127,10 +139,9 @@ card_style:
 ```
 
 ### Code Highlight
-- You should disable the default highlight setting in `.config.yml` and then get gihub-style code highlight powered by `hight.js`.
+- You should disable Hexo's built-in highlighting in the site `_config.yml` and let the theme's client-side highlight.js 11.9.0 do it. In Hexo 7 the switch is an empty `syntax_highlighter:` (the old `highlight: enable: false` no longer does anything):
 ```
-highlight:
-  enable: false
+syntax_highlighter:
 ```
 - declare language of code
 ```md
