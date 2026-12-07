@@ -20,7 +20,7 @@
         <% _.forEach(group.posts, function(item) { %>
           <li>
             <a href="<%- url_for(item.path) %>"><%= item.title %></a>
-            <span class="date"><%- date(item.date, 'MMM D, YYYY') %></span>
+            <span class="date"><%- date(item.date, 'YYYY年M月D日') %></span>
           </li>
         <% }); %>
       </ul>
