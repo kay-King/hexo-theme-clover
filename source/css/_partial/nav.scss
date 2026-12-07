@@ -120,3 +120,131 @@
     }
   }
 }
+
+.nav-hamburger {
+  display: none;
+}
+
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  max-width: 80vw;
+  background-color: #fff;
+  z-index: 200;
+  transform: translateX(-102%);
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.12);
+  &.open {
+    transform: translateX(0);
+  }
+  .sb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+  .sb-close {
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    font-size: 22px;
+    line-height: 1;
+    color: #333;
+    cursor: pointer;
+  }
+  .sb-link {
+    display: block;
+    padding: 12px 20px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #333;
+    &.z-active {
+      font-weight: 600;
+    }
+  }
+  .sb-group-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #333;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  }
+  .sb-chevron {
+    transition: transform 0.3s ease;
+  }
+  .sb-group.open .sb-chevron {
+    transform: rotate(180deg);
+  }
+  .sb-children {
+    display: none;
+  }
+  .sb-group.open .sb-children {
+    display: block;
+  }
+  .sb-children .sb-link {
+    padding-left: 36px;
+    font-size: 16px;
+    color: #666;
+  }
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 199;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  &.open {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  #nav {
+    > .header {
+      position: relative;
+    }
+    > .ctnWrap {
+      display: none;
+    }
+  }
+  .nav-hamburger {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 8px;
+    font-size: 22px;
+    line-height: 1;
+    color: #333;
+    cursor: pointer;
+  }
+}
+
+@media screen and (min-width: 601px) {
+  .nav-hamburger,
+  .mobile-sidebar,
+  .sidebar-overlay {
+    display: none;
+  }
+}

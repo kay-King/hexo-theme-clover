@@ -1,5 +1,6 @@
 <nav id="nav">
   <header class="header">
+    <button type="button" class="nav-hamburger" aria-label="打开菜单">☰</button>
     <a href="<%= url_for('/') %>" class="title"><%= theme.nav.title %></a>
   </header>
   <div class="ctnWrap">
@@ -42,3 +43,38 @@
     </div>
   </div>
 </nav>
+<div class="sidebar-overlay"></div>
+<aside class="mobile-sidebar">
+  <div class="sb-header">
+    <span>导航</span>
+    <button type="button" class="sb-close" aria-label="关闭菜单">✕</button>
+  </div>
+  <div class="sb-menu">
+    <% if (theme.menu) { %>
+      <% _.forEach(theme.menu, function(value, key) {
+        value = value.path || value;
+        if (value) {
+          if (typeof value === 'object') {
+            var sbChildActive = false;
+            _.forEach(value, function(subValue) {
+              subValue = subValue.path || subValue;
+              if (is_current(subValue)) sbChildActive = true;
+            }); %>
+            <div class="sb-group <%= sbChildActive ? 'open' : '' %>">
+              <button type="button" class="sb-group-toggle"><%= key %><span class="sb-chevron">⌄</span></button>
+              <div class="sb-children">
+                <% _.forEach(value, function(subValue, subKey) {
+                  subValue = subValue.path || subValue;
+                  var href = /^((https?:)?\/\/|javascript:|mailto:)/.test(subValue) ? subValue : url_for(subValue); %>
+                  <a href="<%- href %>" class="sb-link <%= is_current(subValue) ? 'z-active' : '' %>"><%= subKey %></a>
+                <% }); %>
+              </div>
+            </div>
+          <% } else { %>
+            <a href="<%- url_for(value) %>" class="sb-link <%= is_current(value) ? 'z-active' : '' %>"><%= key %></a>
+          <% }
+        }
+      }); %>
+    <% } %>
+  </div>
+</aside>
