@@ -1,6 +1,6 @@
 <section class="article">
   <h2 class="title"><%= post.title %></h2>
-  <p class="sub"><%- date(post.date, 'MMM D, YYYY') %></p>
+  <p class="sub"><%- date(post.date, 'MMM D, YYYY') %> · <%= wordcount(post.content) %> 字 · 约 <%= min2read(post.content) %> 分钟</p>
   <% var postToc = toc(post.content, {list_number: false, max_depth: 3}); %>
   <% if (postToc) { %>
     <nav class="post-toc">
