@@ -1,6 +1,13 @@
 <section class="article">
   <h2 class="title"><%= post.title %></h2>
   <p class="sub"><%- date(post.date, 'MMM D, YYYY') %></p>
+  <% var postToc = toc(post.content, {list_number: false, max_depth: 3}); %>
+  <% if (postToc) { %>
+    <nav class="post-toc">
+      <div class="post-toc-title">目录</div>
+      <%- postToc %>
+    </nav>
+  <% } %>
   <article class="content">
     <%- post.more %>
   </article>
