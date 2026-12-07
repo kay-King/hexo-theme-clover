@@ -11,6 +11,9 @@
   <article class="content">
     <%- post.more %>
   </article>
+  <% if (post.content && post.content.indexOf('class="mermaid"') !== -1) { %>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <% } %>
   <footer class="f-cf">
     <% if (post.prev) { %>
       <a href="<%- url_for(post.prev.path) %>" class="link f-fl">⟵<%= post.prev.title %></a>

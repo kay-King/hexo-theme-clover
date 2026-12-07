@@ -1,0 +1,22 @@
+<script>
+(function () {
+  // Mermaid diagrams: marked renders ```mermaid as <pre><code class="mermaid">.
+  // Convert those to <div class="mermaid"> and render, only on pages where
+  // the mermaid library was included (see article.ejs).
+  if (window.mermaid) {
+    document.querySelectorAll('.article .content pre code.mermaid').forEach(function (code) {
+      var pre = code.parentNode;
+      var div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      pre.parentNode.replaceChild(div, pre);
+    });
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: 'default'
+    });
+    window.mermaid.run();
+  }
+
+})();
+</script>
