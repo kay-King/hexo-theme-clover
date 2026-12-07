@@ -6,6 +6,6 @@
     <%= _m[1] %>
   <% } else if (post.content) { %>
     <% var _text = strip_html(post.content.replace(/></g, '> <')).replace(/\s+/g, ' ').trim(); %>
-    <%= _text.substring(0, 150) %><% if (_text.length > 150) { %>…<% } %>
+    <%= _text.substring(0, 80) %><% if (_text.length > 80) { %>…<% } %>
   <% } %>
 <% } %>

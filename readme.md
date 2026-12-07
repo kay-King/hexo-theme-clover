@@ -35,7 +35,7 @@ Code highlighting is done client-side with highlight.js 11.9.0 from CDN (see `la
 
 This fork (maintained, upstream unmaintained since 2019) adds, on top of the original theme:
 
-- Home cards: a post's front-matter `cover:` is used as the card image when `photos` is empty, and a ~150 character excerpt is auto-generated from the post body when no excerpt is set.
+- Home cards: a post's front-matter `cover:` is used as the card image when `photos` is empty, and a ~80 character excerpt is auto-generated from the post body when no excerpt is set.
 - Article table of contents (h1–h3) above the article body, only when the post has headings.
 - Mermaid diagrams: ```` ```mermaid ```` blocks render on demand (mermaid@10 from jsdelivr, only on posts that use it).
 - Word count and reading time in the article meta line (needs `hexo-wordcount` on the site).
