@@ -5,12 +5,43 @@
     max_font: 14,
     amount: 300,
     show_count: true,
+    transform: function(name) { return '# ' + name; },
     }) %>
   </section>
   <h1 class="tag-title"><%= page.tag %></h1>
-  <% page.posts.each(function(post){ %>
-    <%- partial('_partial/project-card', { post: post }) %>
-  <% }) %>
+  <section class="tag-sort">
+    <%
+    var groupPosts = _.groupBy(page.posts.data, function (post) {
+      return post.date.format('YYYY');
+    });
+    groupPosts = _.reduce(groupPosts, function (result, posts, year) {
+      return result.concat({
+        posts: _.orderBy(posts, function (post) {
+          return post.date;
+        }, 'desc'),
+        year: year,
+      });
+    }, []);
+    groupPosts = _.orderBy(groupPosts, 'year', 'desc');
+    %>
+    <% _.forEach(groupPosts, function (group) { %>
+      <div class="tag-sort-year"><%= group.year %></div>
+      <% _.forEach(group.posts, function (post) { %>
+        <div class="tag-sort-item">
+          <% var coverImg = (post.photos && post.photos[0]) || post.cover; %>
+          <% if (coverImg) { %>
+            <a class="tag-sort-item-img" href="<%- url_for(post.path) %>"><img src="<%= coverImg %>" alt=""></a>
+          <% } %>
+          <div class="tag-sort-item-info">
+            <a class="tag-sort-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
+            <div class="tag-sort-item-tags">
+              <% post.tags.each(function(tag) { %><a href="<%- url_for(tag.path) %>">#<%= tag.name %></a><% }); %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    <% }); %>
+  </section>
   <%- partial('_partial/pagination') %>
 <% } else { %>
   <section class="tagcloud">
@@ -20,6 +51,7 @@
     max_font: 14,
     amount: 300,
     show_count: true,
+    transform: function(name) { return '# ' + name; },
     }) %>
   </section>
 <% } %>

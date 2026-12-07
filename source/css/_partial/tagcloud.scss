@@ -11,21 +11,30 @@
     margin-bottom: 20px;
   }
   > a {
-    display: inline-block;
-    padding: 6px 14px;
-    margin: 6px;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    margin: 4px;
     border: 1px solid #ddd;
-    border-radius: 999px;
-    background-color: #f7f7f7;
+    border-radius: 8px;
+    background-color: white;
     color: #333;
+    font-size: 14px;
+    line-height: 1.6;
     &:hover {
       border-color: #999;
-      background-color: #eee;
     }
     .count {
       margin-left: 4px;
-      font-size: 12px;
-      color: #999;
+      padding: 4px 6px;
+      min-width: 22px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1;
+      color: #333;
+      background-color: #f7f7f9;
+      border: 1px solid #e8e8e8;
+      border-radius: 4px;
     }
   }
 }
@@ -35,4 +44,71 @@
   line-height: 40px;
   font-weight: 600;
   margin: 30px 0 0;
+}
+
+.tag-sort {
+  margin-top: 8px;
+  .tag-sort-year {
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(60, 60, 67, 0.8);
+    margin: 24px 0 12px;
+  }
+  .tag-sort-item {
+    display: flex;
+    margin-bottom: 16px;
+    .tag-sort-item-img {
+      width: 151px;
+      height: 80px;
+      flex-shrink: 0;
+      margin-right: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f8f8f8;
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    }
+    .tag-sort-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .tag-sort-item-title {
+      display: block;
+      font-size: 14px;
+      line-height: 19px;
+      font-weight: 600;
+      color: #333;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      &:hover {
+        color: #f0534e;
+      }
+    }
+    .tag-sort-item-tags {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 18px;
+      a {
+        color: #999;
+        margin-right: 10px;
+        &:hover {
+          color: #f0534e;
+        }
+      }
+    }
+  }
+  @media screen and (min-width: 601px) {
+    .tag-sort-item-title {
+      font-size: 18px;
+      line-height: 24px;
+    }
+    .tag-sort-item-tags {
+      font-size: 14px;
+    }
+  }
 }
