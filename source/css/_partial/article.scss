@@ -219,3 +219,23 @@ $brand-color: #f0534e;
     opacity: 1;
   }
 }
+
+.article > .content img {
+  cursor: zoom-in;
+}
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, .85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  > img {
+    max-width: 92vw;
+    max-height: 92vh;
+    object-fit: contain;
+    cursor: zoom-out;
+  }
+}
