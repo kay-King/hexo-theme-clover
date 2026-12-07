@@ -10,6 +10,14 @@ hexo.config.index_generator = assign({
 hexo.extend.generator.register('index', function(locals){
   var config = this.config;
   var posts = (this.theme.config.home ? locals.posts.filter(getPostFilter(this.theme.config.home)): locals.posts).sort('-date');
+  // Pinned posts first (front-matter `top: N`, higher first), then by date.
+  // Same order hexo-generator-topindex produces, so the result is identical
+  // whichever generator wins the index route.
+  posts.data.sort(function(a, b) {
+    var at = a.top || 0, bt = b.top || 0;
+    if (at !== bt) return bt - at;
+    return b.date - a.date;
+  });
   var paginationDir = config.pagination_dir || 'page';
 
   return pagination('', posts, {
