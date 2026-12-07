@@ -1,9 +1,15 @@
 <% if (page.tag) { %>
+  <section class="tagcloud">
+    <%- tagcloud({
+    min_font: 14,
+    max_font: 14,
+    amount: 300,
+    show_count: true,
+    }) %>
+  </section>
+  <h1 class="tag-title"><%= page.tag %></h1>
   <% page.posts.each(function(post){ %>
-    <% var tag = _.find(theme.menu, function (item) {
-      return item.path === '/tags/' + page.tag;
-    }); %>
-    <%- partial('_partial/' + (theme.card_style.tag || 'article-card'), { post: post }) %>
+    <%- partial('_partial/project-card', { post: post }) %>
   <% }) %>
   <%- partial('_partial/pagination') %>
 <% } else { %>

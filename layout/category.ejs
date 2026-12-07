@@ -1,6 +1,6 @@
 <% if (page.category) { %>
   <% page.posts.each(function(post){ %>
-    <%- partial('_partial/' + (theme.card_style.category || 'article-card'), { post: post }) %>
+    <%- partial('_partial/project-card', { post: post }) %>
   <% }) %>
 <% } else { %>
   <% 
