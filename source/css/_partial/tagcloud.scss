@@ -39,7 +39,7 @@
   }
 }
 
-.tag-title {
+.sort-title {
   font-size: 22px;
   line-height: 32px;
   font-weight: 600;
@@ -56,18 +56,18 @@
   }
 }
 
-.tag-sort {
+.sort {
   margin-top: 8px;
-  .tag-sort-year {
+  .sort-year {
     font-size: 18px;
     font-weight: 600;
     color: rgba(60, 60, 67, 0.8);
     margin: 24px 0 12px;
   }
-  .tag-sort-item {
+  .sort-item {
     display: flex;
     margin-bottom: 16px;
-    .tag-sort-item-img {
+    .sort-item-img {
       width: 151px;
       height: 80px;
       flex-shrink: 0;
@@ -82,11 +82,11 @@
         display: block;
       }
     }
-    .tag-sort-item-info {
+    .sort-item-info {
       flex: 1;
       min-width: 0;
     }
-    .tag-sort-item-title {
+    .sort-item-title {
       display: block;
       font-size: 14px;
       line-height: 19px;
@@ -99,7 +99,7 @@
         color: #f0534e;
       }
     }
-    .tag-sort-item-tags {
+    .sort-item-tags {
       margin-top: 8px;
       font-size: 12px;
       line-height: 18px;
@@ -113,11 +113,11 @@
     }
   }
   @media screen and (min-width: 601px) {
-    .tag-sort-item-title {
+    .sort-item-title {
       font-size: 18px;
       line-height: 24px;
     }
-    .tag-sort-item-tags {
+    .sort-item-tags {
       font-size: 14px;
     }
   }

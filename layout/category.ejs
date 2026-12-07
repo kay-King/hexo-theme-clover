@@ -1,6 +1,6 @@
 <% if (page.category) { %>
   <section class="sort-card">
-    <h1 class="tag-title">分类 - <%= page.category %></h1>
+    <h1 class="sort-title">分类 - <%= page.category %></h1>
     <%- partial('_partial/sort-list', { posts: page.posts }) %>
   </section>
 <% } else { %>
