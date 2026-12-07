@@ -192,3 +192,30 @@ $brand-color: #f0534e;
     }
   }
 }
+
+.article > .content pre {
+  position: relative;
+}
+.code-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #888;
+  background: rgba(255, 255, 255, .85);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.article > .content pre:hover .code-copy-btn {
+  opacity: 1;
+}
+@media (hover: none) {
+  .code-copy-btn {
+    opacity: 1;
+  }
+}
