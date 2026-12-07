@@ -1,8 +1,31 @@
 .tagcloud {
   background-color: white;
   padding: 60px;
+  @media screen and (max-width: 600px){
+    padding: 20px;
+  }
+  > .title {
+    font-size: 28px;
+    line-height: 40px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
   > a {
     display: inline-block;
-    padding: 10px;
+    padding: 6px 14px;
+    margin: 6px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    background-color: #f7f7f7;
+    color: #333;
+    &:hover {
+      border-color: #999;
+      background-color: #eee;
+    }
+    .count {
+      margin-left: 4px;
+      font-size: 12px;
+      color: #999;
+    }
   }
 }

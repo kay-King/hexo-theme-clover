@@ -8,13 +8,12 @@
   <%- partial('_partial/pagination') %>
 <% } else { %>
   <section class="tagcloud">
+    <h1 class="title">标签</h1>
     <%- tagcloud({
-    min_font: 12, 
-    max_font: 30, 
-    amount: 300, 
-    color: true, 
-    start_color: '#aaa', 
-    end_color: '#333',
+    min_font: 14,
+    max_font: 14,
+    amount: 300,
+    show_count: true,
     }) %>
   </section>
 <% } %>
