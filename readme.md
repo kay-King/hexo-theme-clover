@@ -29,6 +29,8 @@ npm install hexo-renderer-ejs lodash --save
 
 Requires Hexo 7.x (tested with Hexo 7.3.0) and Node 18+. The theme was written for Hexo 3, so the fork carries the Hexo 7 fixes: lodash is a declared dependency and injected into templates via `scripts/lodash-shim.js` (Hexo 7 no longer provides `_` in templates), and the Sass output style is `expanded` because dart-sass does not accept `nested`.
 
+Code highlighting is done client-side with highlight.js 11.9.0 from CDN (see `layout/_partial/head.ejs`). Hexo's built-in highlighting must be off, otherwise posts render as `<figure class="highlight">` tables and the theme's init script never matches anything. In Hexo 7 the switch is `syntax_highlighter:` left empty in the site `_config.yml` — note that the old `highlight: enable: false` setting no longer does anything (Hexo 7's `backtick_code_block` filter only checks `syntax_highlighter`), so an empty `syntax_highlighter` is required; the dead `highlight:`/`prismjs:` blocks can be removed.
+
 ## Features
 ### Free home page.
 You can set posts of specific categories or tags in home page.
