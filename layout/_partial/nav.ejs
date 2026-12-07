@@ -25,7 +25,7 @@
                 if (is_current(subValue)) childActive = true;
               }); %>
               <span class="nav-menu nav-dropdown">
-                <a href="javascript:void(0);" class="nav-dropdown-toggle <%= childActive ? 'z-active' : '' %>"><%= key %> ▾</a>
+                <a href="javascript:void(0);" class="nav-dropdown-toggle <%= childActive ? 'z-active' : '' %>"><%= key %><span class="nav-chevron"></span></a>
                 <span class="nav-submenu">
                   <% _.forEach(value, function(subValue, subKey) {
                     subValue = subValue.path || subValue;
@@ -45,9 +45,9 @@
     <div class="menu menu-flat">
       <a href="<%- url_for('/') %>" class="nav-menu <%= is_current('/') ? 'z-active' : '' %>">首页</a>
       <a href="<%- url_for('/archives') %>" class="nav-menu <%= is_current('/archives') ? 'z-active' : '' %>">归档</a>
-      <a href="<%- url_for('/about') %>" class="nav-menu <%= is_current('/about') ? 'z-active' : '' %>">关于</a>
       <a href="<%- url_for('/categories') %>" class="nav-menu <%= is_current('/categories') ? 'z-active' : '' %>">分类</a>
       <a href="<%- url_for('/tags') %>" class="nav-menu <%= is_current('/tags') ? 'z-active' : '' %>">标签</a>
+      <a href="<%- url_for('/about') %>" class="nav-menu <%= is_current('/about') ? 'z-active' : '' %>">关于</a>
     </div>
   </div>
 </nav>

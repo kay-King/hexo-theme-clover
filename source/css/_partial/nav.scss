@@ -80,6 +80,21 @@
         }
       }
     }
+    .nav-chevron {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin: 0 0 2px 8px;
+      border-right: 2px solid #999;
+      border-bottom: 2px solid #999;
+      transform: rotate(45deg);
+      vertical-align: middle;
+      transition: transform 0.2s ease;
+    }
+    &:hover .nav-chevron,
+    &.open .nav-chevron {
+      transform: rotate(225deg);
+    }
     .nav-submenu {
       display: none;
       position: absolute;
