@@ -1,7 +1,6 @@
 <% if (page.category) { %>
-  <% page.posts.each(function(post){ %>
-    <%- partial('_partial/project-card', { post: post }) %>
-  <% }) %>
+  <h1 class="tag-title">分类 - <%= page.category %></h1>
+  <%- partial('_partial/sort-list', { posts: page.posts }) %>
 <% } else { %>
   <% 
     var CLOVER_OTHERS = '__CLOVER_OTHERS';
