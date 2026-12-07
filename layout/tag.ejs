@@ -8,8 +8,10 @@
     transform: function(name) { return '# ' + name; },
     }) %>
   </section>
-  <h1 class="tag-title"><%= page.tag %></h1>
-  <%- partial('_partial/sort-list', { posts: page.posts }) %>
+  <section class="sort-card">
+    <h1 class="tag-title"><%= page.tag %></h1>
+    <%- partial('_partial/sort-list', { posts: page.posts }) %>
+  </section>
   <%- partial('_partial/pagination') %>
 <% } else { %>
   <section class="tagcloud">

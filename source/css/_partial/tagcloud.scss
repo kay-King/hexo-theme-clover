@@ -43,7 +43,17 @@
   font-size: 28px;
   line-height: 40px;
   font-weight: 600;
-  margin: 30px 0 0;
+  margin: 0;
+}
+
+.sort-card {
+  background-color: white;
+  padding: 60px;
+  margin-top: 40px;
+  @media screen and (max-width: 600px) {
+    padding: 20px;
+    margin-top: 10px;
+  }
 }
 
 .tag-sort {
