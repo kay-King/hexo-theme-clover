@@ -2,7 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 80px 100px;
+  padding: 48px 60px;
   margin: 40px 0;
   background-color: white;
   color: #333;
@@ -50,8 +50,8 @@
     &::after {
       content: '';
       position: absolute;
-      left: 100px;
-      right: 100px;
+      left: 60px;
+      right: 60px;
       bottom: 0;
       height: 1px;
       background-color: #e5e5e5;
