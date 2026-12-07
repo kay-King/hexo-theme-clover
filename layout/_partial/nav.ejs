@@ -16,10 +16,28 @@
       <% if (theme.menu) { %>
         <% _.forEach(theme.menu, function(value, key) {
           value = value.path || value;
-          if (value) { %>
-            <a href="<%= url_for(value) %>" class="nav-menu <%= is_current(value) ? 'z-active' : '' %>"><%= key.toUpperCase() %></a>
-          <% } %>
-        <% }); %>
+          if (value) {
+            if (typeof value === 'object') {
+              var childActive = false;
+              _.forEach(value, function(subValue) {
+                subValue = subValue.path || subValue;
+                if (is_current(subValue)) childActive = true;
+              }); %>
+              <span class="nav-menu nav-dropdown">
+                <a href="javascript:void(0);" class="nav-dropdown-toggle <%= childActive ? 'z-active' : '' %>"><%= key %> ▾</a>
+                <span class="nav-submenu">
+                  <% _.forEach(value, function(subValue, subKey) {
+                    subValue = subValue.path || subValue;
+                    var href = /^((https?:)?\/\/|javascript:|mailto:)/.test(subValue) ? subValue : url_for(subValue); %>
+                    <a href="<%- href %>" class="nav-submenu-item"><%= subKey %></a>
+                  <% }); %>
+                </span>
+              </span>
+            <% } else { %>
+              <a href="<%- url_for(value) %>" class="nav-menu <%= is_current(value) ? 'z-active' : '' %>"><%= key.toUpperCase() %></a>
+            <% }
+          }
+        }); %>
       <% } %>
     </div>
   </div>

@@ -61,6 +61,57 @@
       margin-right: 0;
     }
   }
+  .nav-dropdown {
+    position: relative;
+    display: inline-block;
+    .nav-dropdown-toggle {
+      color: #333;
+      cursor: pointer;
+      &.z-active {
+        position: relative;
+        &::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -4px;
+          height: 2px;
+          background-color: #333;
+        }
+      }
+    }
+    .nav-submenu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 8px;
+      min-width: 120px;
+      background-color: white;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 6px 0;
+      z-index: 100;
+      text-align: left;
+      .nav-submenu-item {
+        display: block;
+        padding: 8px 16px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #333;
+        white-space: nowrap;
+        &:hover {
+          background-color: #f7f7f7;
+        }
+      }
+    }
+    &:hover .nav-submenu,
+    &.open .nav-submenu {
+      display: block;
+    }
+  }
   @media screen and (max-width: 600px){
     text-align: center;
     margin-bottom: 20px;

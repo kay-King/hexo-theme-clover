@@ -81,5 +81,34 @@
     img.addEventListener('click', function () { openLightbox(img.src); });
   });
 
+  // Nav dropdown submenus: tap the parent to toggle (touch), hover opens on desktop via CSS.
+  document.querySelectorAll('.nav-dropdown-toggle').forEach(function (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      var dd = toggle.closest('.nav-dropdown');
+      var wasOpen = dd.classList.contains('open');
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+      if (!wasOpen) dd.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.nav-dropdown')) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (d) { d.classList.remove('open'); });
+    }
+  });
+
+  // Random post (menu item "随便逛逛"): pick a random entry from the feed.
+  window.toRandomPost = function () {
+    fetch('<%- url_for("atom.xml") %>').then(function (r) { return r.text(); }).then(function (text) {
+      var doc = new DOMParser().parseFromString(text, 'text/xml');
+      var links = Array.prototype.slice.call(doc.querySelectorAll('entry > link[rel="alternate"]')).map(function (l) { return l.getAttribute('href'); });
+      if (links.length) location.assign(new URL(links[Math.floor(Math.random() * links.length)], location.href).pathname);
+    }).catch(function () {});
+  };
 })();
 </script>

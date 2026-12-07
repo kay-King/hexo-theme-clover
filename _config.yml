@@ -31,10 +31,14 @@ menu:
   #   path: /tags/Stuffs
   #   card: article-card
   首页: /
-  归档: /archives
-  关于: /about
-  分类: /categories
-  标签: /tags
+  文章:
+    总览: /archives/
+    分类: /categories/
+    标签: /tags/
+  我的:
+    关于: /about/
+    图集: https://kingbook.notion.site/2642110cb5f580c68873f6f16b30cbcf
+    随便逛逛: javascript:toRandomPost()
 
 # Specific default categories or tags of home page.
 # Post which belongs to `category` or `tag` and don't belongs to `except_category` or `except_tag` will be filtered.
