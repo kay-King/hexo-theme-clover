@@ -60,6 +60,11 @@
     &:last-child {
       margin-right: 0;
     }
+    img {
+      width: 16px;
+      height: 16px;
+      vertical-align: -2px;
+    }
   }
   .nav-dropdown {
     position: relative;

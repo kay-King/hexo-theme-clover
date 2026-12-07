@@ -9,12 +9,12 @@
 }
 
 @font-face {
-  font-family: 'iconfont';  /* project id 861369 */
-  src: url('https://at.alicdn.com/t/font_861369_9voy0xmnmvl.eot');
-  src: url('https://at.alicdn.com/t/font_861369_9voy0xmnmvl.eot?#iefix') format('embedded-opentype'),
-  url('https://at.alicdn.com/t/font_861369_9voy0xmnmvl.woff') format('woff'),
-  url('https://at.alicdn.com/t/font_861369_9voy0xmnmvl.ttf') format('truetype'),
-  url('https://at.alicdn.com/t/font_861369_9voy0xmnmvl.svg#iconfont') format('svg');
+  font-family: 'iconfont';  /* project id 861369, self-hosted in source/fonts/ */
+  src: url('/fonts/iconfont.eot');
+  src: url('/fonts/iconfont.eot?#iefix') format('embedded-opentype'),
+  url('/fonts/iconfont.woff') format('woff'),
+  url('/fonts/iconfont.ttf') format('truetype'),
+  url('/fonts/iconfont.svg#iconfont') format('svg');
 }
 
 .iconfont{

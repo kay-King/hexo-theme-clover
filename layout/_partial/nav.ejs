@@ -6,9 +6,15 @@
   <div class="ctnWrap">
     <div class="icons">
       <% if (theme.social) { %>
+        <% var svgIcons = { bilibili: 'bilibili.svg', weibo: 'sinaweibo.svg', xiaohongshu: 'xiaohongshu.svg', zhihu: 'zhihu.svg' }; %>
         <% _.forEach(theme.social, function(value, key) { %>
           <% if (value) { %>
-            <a href="<%= url_for(value) %>" target="_blank" class="nav-icn iconfont icon-<%= key.toLowerCase() %>"></a>
+            <% var svgFile = svgIcons[key.toLowerCase()]; %>
+            <% if (svgFile) { %>
+              <a href="<%= url_for(value) %>" target="_blank" class="nav-icn"><img src="<%- url_for('/images/social/' + svgFile) %>" alt="<%= key %>"></a>
+            <% } else { %>
+              <a href="<%= url_for(value) %>" target="_blank" class="nav-icn iconfont icon-<%= key.toLowerCase() %>"></a>
+            <% } %>
           <% } %>
         <% }); %>
       <% } %>
