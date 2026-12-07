@@ -20,6 +20,15 @@ theme: clover
 ```
 npm install hexo-renderer-sass --save
 ```
+- Add `hexo-renderer-ejs` and `lodash` (the theme's scripts and templates need them)
+```
+npm install hexo-renderer-ejs lodash --save
+```
+
+## Compatibility
+
+Requires Hexo 7.x (tested with Hexo 7.3.0) and Node 18+. The theme was written for Hexo 3, so the fork carries the Hexo 7 fixes: lodash is a declared dependency and injected into templates via `scripts/lodash-shim.js` (Hexo 7 no longer provides `_` in templates), and the Sass output style is `expanded` because dart-sass does not accept `nested`.
+
 ## Features
 ### Free home page.
 You can set posts of specific categories or tags in home page.
