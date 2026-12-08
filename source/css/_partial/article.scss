@@ -153,6 +153,16 @@ $brand-color: #f0534e;
       font-size: 16px;
       line-height: 22px;
       max-width: 50%;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      .link-title {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
   }
   @media screen and (max-width: 600px) {
@@ -167,22 +177,12 @@ $brand-color: #f0534e;
       display: flex;
       > .link {
         float: none;
-        display: flex;
-        align-items: center;
-        min-width: 0;
         max-width: calc(50% - 8px);
         &.f-fr {
           margin-left: auto;
           .link-title {
             text-align: right;
           }
-        }
-        .link-title {
-          flex: 1;
-          min-width: 0;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
         }
       }
     }
