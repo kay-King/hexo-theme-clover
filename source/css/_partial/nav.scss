@@ -290,8 +290,12 @@
   max-width: 80vw;
   background-color: #fff;
   font-family: "Cardo", "Noto Serif SC", serif;
+  border-radius: 0 16px 16px 0;
   display: flex;
   flex-direction: column;
+  &, button, a {
+    font-family: "Cardo", "Noto Serif SC", serif;
+  }
   z-index: 200;
   transform: translateX(-102%);
   transition: transform 0.3s ease;
@@ -304,10 +308,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 20px 8px;
+    padding: 20px 20px 16px;
     font-size: 20px;
     font-weight: 600;
     color: #333;
+    border-bottom: 1px solid #eee;
   }
   .sb-close {
     background: none;
