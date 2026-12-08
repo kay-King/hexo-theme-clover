@@ -1,49 +1,24 @@
 <%
   // All categories, most posts first, for the switcher bar.
   var cats = site.categories ? _.orderBy(site.categories.toArray(), 'length', 'desc') : [];
+  // No intermediate page: the index shows the first category, same as a
+  // single category page. The grid-collapse switcher lets you reach any
+  // category from here, so no overview page is needed.
+  var curName = page.category || (cats[0] ? cats[0].name : null);
+  var curCat = curName ? site.categories.findOne({ name: curName }) : null;
+  var curPosts = page.category ? page.posts : (curCat ? curCat.posts : null);
+  var curCount = curCat ? curCat.length : (page.posts ? page.posts.length : 0);
 %>
-<% if (page.category) { %>
-  <%
-    var curCat = site.categories ? site.categories.findOne({ name: page.category }) : null;
-    var curCount = curCat ? curCat.length : page.posts.length;
-  %>
+<% if (curName && curPosts) { %>
   <section class="sort-card">
-    <%- partial('_partial/cat-switcher', { cats: cats, active: page.category }) %>
+    <%- partial('_partial/cat-switcher', { cats: cats, active: curName }) %>
     <h1 class="sort-title sort-title--cat">
-      <span class="sort-title-name"><%= page.category %></span>
+      <span class="sort-title-name"><%= curName %></span>
       <span class="sort-title-count">共 <%= curCount %> 篇</span>
     </h1>
-    <%- partial('_partial/sort-list', { posts: page.posts }) %>
+    <%- partial('_partial/sort-list', { posts: curPosts }) %>
   </section>
-<% } else { %>
-  <section class="sort-card">
-    <h1 class="sort-title">分类 · 共 <%= cats.length %> 个</h1>
-    <%- partial('_partial/cat-switcher', { cats: cats, active: null }) %>
-  </section>
-  <%
-    var CLOVER_OTHERS = '__CLOVER_OTHERS';
-    var totalPosts = _.orderBy(site.posts.data, function (post) {
-      return post.categories.data[0] ? post.categories.data[0].name : CLOVER_OTHERS;
-    }, 'asc');
-    var posts = page.current ? totalPosts.slice(config.per_page * (page.current - 1), config.per_page * page.current) : totalPosts;
-    var groupPosts = _.groupBy(posts, function (post) {
-      return post.categories.data[0] ? post.categories.data[0].name : CLOVER_OTHERS;
-    });
-    groupPosts = _.reduce(groupPosts, function (result, posts, category) {
-      return result.concat({
-        posts: _.orderBy(posts, function (post) {
-          return post.date;
-        }, 'desc'),
-        category: category,
-      })
-    }, []);
-    groupPosts = _.orderBy(groupPosts, 'category', 'asc');
-  %>
-  <% _.forEach(groupPosts, function (group) { %>
-    <section class="sort-card">
-      <h1 class="sort-title"><%= group.category === CLOVER_OTHERS ? __('other_category') : group.category %></h1>
-      <%- partial('_partial/sort-list', { posts: { data: group.posts } }) %>
-    </section>
-  <% }); %>
+  <% if (page.category) { %>
+    <%- partial('_partial/pagination') %>
+  <% } %>
 <% } %>
-<%- partial('_partial/pagination') %>

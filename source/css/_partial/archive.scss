@@ -9,8 +9,8 @@
 
 .archive-category {
   > .title {
-    font-size: 26px;
-    line-height: 34px;
+    font-size: 22px;
+    line-height: 30px;
     font-weight: 600;
   }
   > .subtitle {
@@ -43,7 +43,7 @@
       > a {
         font-family: "Cardo", "Noto Serif SC", serif;
         font-size: 16px;
-        flex: 0 1 auto;
+        flex: 1 1 auto;
         min-width: 0;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -63,6 +63,7 @@
         font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
         font-size: 13px;
         color: #999;
+        text-align: right;
       }
     }
   }

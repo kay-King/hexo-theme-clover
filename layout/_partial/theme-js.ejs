@@ -184,32 +184,19 @@
     updateFlatFade();
   }
 
-  // Category switcher: same horizontal scroll + fade hint as the mobile flat
-  // menu, and the "expand all" toggle for the >15-category wall (desktop).
-  var catSwitcher = document.querySelector('.cat-switcher');
-  if (catSwitcher) {
-    var catActive = catSwitcher.querySelector('.z-active');
-    if (catActive) {
-      var cr = catSwitcher.getBoundingClientRect();
-      var ar = catActive.getBoundingClientRect();
-      if (ar.left < cr.left || ar.right > cr.right) {
-        catActive.scrollIntoView({ inline: 'center', block: 'nearest' });
-      }
-    }
-    function updateCatFade() {
-      var canScroll = catSwitcher.scrollWidth > catSwitcher.clientWidth + 1;
-      catSwitcher.classList.toggle('is-scrollable', canScroll);
-      var atEnd = catSwitcher.scrollLeft + catSwitcher.clientWidth >= catSwitcher.scrollWidth - 1;
-      catSwitcher.classList.toggle('at-end', atEnd);
-    }
-    catSwitcher.addEventListener('scroll', updateCatFade, { passive: true });
-    window.addEventListener('resize', updateCatFade);
-    updateCatFade();
-    var catMore = document.querySelector('.cat-switcher-more');
-    if (catMore) {
+  // Category/tag switcher: grid-collapse. "全部 (N)" expands to show every
+  // item in order with "收起" at the end; "收起" collapses back to the top 5.
+  // No horizontal scrolling.
+  var catWrap = document.querySelector('.cat-switcher-wrap');
+  if (catWrap) {
+    var catMore = catWrap.querySelector('.cat-switcher-more');
+    var catCollapse = catWrap.querySelector('.cat-switcher-collapse');
+    if (catMore && catCollapse) {
       catMore.addEventListener('click', function () {
-        var collapsed = catSwitcher.classList.toggle('is-collapsed');
-        catMore.textContent = collapsed ? '展开全部 ⌄' : '收起 ⌃';
+        catWrap.classList.add('is-expanded');
+      });
+      catCollapse.addEventListener('click', function () {
+        catWrap.classList.remove('is-expanded');
       });
     }
   }

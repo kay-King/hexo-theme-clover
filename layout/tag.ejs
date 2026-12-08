@@ -3,23 +3,23 @@
   // as the category page; the partial is shared, it only needs items with
   // name / path / length).
   var tags = site.tags ? _.orderBy(site.tags.toArray(), 'length', 'desc') : [];
+  // No intermediate page: the index shows the first tag, same as a single
+  // tag page. The grid-collapse switcher lets you reach any tag from here.
+  var curName = page.tag || (tags[0] ? tags[0].name : null);
+  var curTag = curName ? site.tags.findOne({ name: curName }) : null;
+  var curPosts = page.tag ? page.posts : (curTag ? curTag.posts : null);
+  var curCount = curTag ? curTag.length : (page.posts ? page.posts.length : 0);
 %>
-<% if (page.tag) { %>
-  <!-- Single tag: compact capsule switcher on top (like the category page),
-       active tag dark so you can tell which one is selected; the bulky tag
-       cloud is gone. -->
+<% if (curName && curPosts) { %>
   <section class="sort-card">
-    <%- partial('_partial/cat-switcher', { cats: tags, active: page.tag, prefix: '#' }) %>
+    <%- partial('_partial/cat-switcher', { cats: tags, active: curName, prefix: '#' }) %>
     <h1 class="sort-title sort-title--cat">
-      <span class="sort-title-name">#<%= page.tag %></span>
-      <span class="sort-title-count">共 <%= page.posts.length %> 篇</span>
+      <span class="sort-title-name">#<%= curName %></span>
+      <span class="sort-title-count">共 <%= curCount %> 篇</span>
     </h1>
-    <%- partial('_partial/sort-list', { posts: page.posts }) %>
+    <%- partial('_partial/sort-list', { posts: curPosts }) %>
   </section>
-  <%- partial('_partial/pagination') %>
-<% } else { %>
-  <section class="sort-card">
-    <h1 class="sort-title">标签 · 共 <%= tags.length %> 个</h1>
-    <%- partial('_partial/cat-switcher', { cats: tags, active: null, prefix: '#' }) %>
-  </section>
+  <% if (page.tag) { %>
+    <%- partial('_partial/pagination') %>
+  <% } %>
 <% } %>
