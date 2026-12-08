@@ -18,7 +18,12 @@
   }
   > .ctnWrap {
     flex: 1;
+    min-width: 0;
     > .title {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       font-weight: 700;
       font-size: 22px;
       line-height: 30px;
