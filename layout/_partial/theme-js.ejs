@@ -159,6 +159,61 @@
     }).catch(function () {});
   };
 
+  // Mobile flat menu: horizontal scroll track. Right-edge fade hint when
+  // there is more to scroll; auto-scroll the active item into view
+  // (centered) when it starts off-screen, so the active state is never
+  // hidden after a page refresh.
+  var flatMenu = document.querySelector('.menu-flat');
+  if (flatMenu) {
+    var flatActive = flatMenu.querySelector('.z-active');
+    if (flatActive) {
+      var fr = flatMenu.getBoundingClientRect();
+      var ar = flatActive.getBoundingClientRect();
+      if (ar.left < fr.left || ar.right > fr.right) {
+        flatActive.scrollIntoView({ inline: 'center', block: 'nearest' });
+      }
+    }
+    function updateFlatFade() {
+      var canScroll = flatMenu.scrollWidth > flatMenu.clientWidth + 1;
+      flatMenu.classList.toggle('is-scrollable', canScroll);
+      var atEnd = flatMenu.scrollLeft + flatMenu.clientWidth >= flatMenu.scrollWidth - 1;
+      flatMenu.classList.toggle('at-end', atEnd);
+    }
+    flatMenu.addEventListener('scroll', updateFlatFade, { passive: true });
+    window.addEventListener('resize', updateFlatFade);
+    updateFlatFade();
+  }
+
+  // Category switcher: same horizontal scroll + fade hint as the mobile flat
+  // menu, and the "expand all" toggle for the >15-category wall (desktop).
+  var catSwitcher = document.querySelector('.cat-switcher');
+  if (catSwitcher) {
+    var catActive = catSwitcher.querySelector('.z-active');
+    if (catActive) {
+      var cr = catSwitcher.getBoundingClientRect();
+      var ar = catActive.getBoundingClientRect();
+      if (ar.left < cr.left || ar.right > cr.right) {
+        catActive.scrollIntoView({ inline: 'center', block: 'nearest' });
+      }
+    }
+    function updateCatFade() {
+      var canScroll = catSwitcher.scrollWidth > catSwitcher.clientWidth + 1;
+      catSwitcher.classList.toggle('is-scrollable', canScroll);
+      var atEnd = catSwitcher.scrollLeft + catSwitcher.clientWidth >= catSwitcher.scrollWidth - 1;
+      catSwitcher.classList.toggle('at-end', atEnd);
+    }
+    catSwitcher.addEventListener('scroll', updateCatFade, { passive: true });
+    window.addEventListener('resize', updateCatFade);
+    updateCatFade();
+    var catMore = document.querySelector('.cat-switcher-more');
+    if (catMore) {
+      catMore.addEventListener('click', function () {
+        var collapsed = catSwitcher.classList.toggle('is-collapsed');
+        catMore.textContent = collapsed ? '展开全部 ⌄' : '收起 ⌃';
+      });
+    }
+  }
+
   // Search: AnZhiYu-style local search over the hexo-generator-search index (search.xml).
   var searchOverlay = document.getElementById('search-overlay');
   var searchInput = document.getElementById('search-input');

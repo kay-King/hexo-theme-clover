@@ -152,21 +152,31 @@
       transform: rotate(180deg);
       color: #666;
     }
+    /* Desktop submenu: horizontal floating capsule bar (Vercel / modern docs
+       style), not a vertical dropdown. ~44px tall, so it barely covers the
+       content below; moving the mouse sideways across sub-items is smooth. */
     .nav-submenu {
-      display: none;
       position: absolute;
       top: 100%;
       left: 50%;
-      transform: translateX(-50%);
       margin-top: 8px;
-      min-width: 120px;
+      display: flex;
       background-color: white;
       border: 1px solid #eee;
-      border-radius: 8px;
+      border-radius: 999px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      padding: 6px 0;
+      padding: 5px 10px;
       z-index: 100;
-      text-align: left;
+      white-space: nowrap;
+      /* AnZhiYu-style open animation, toned down for Clover: a soft 0.2s
+         fade + gentle rise, no pop. Keep translateX(-50%) so the bar stays
+         centered under its parent. */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(-6px) scale(0.97);
+      transform-origin: top center;
+      transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s .2s;
+      pointer-events: none;
       /* bridge the 8px gap above the menu: without it the mouse leaves
          .nav-dropdown while moving down to the menu, so hover could never
          reach it and only a click kept it open. */
@@ -179,20 +189,36 @@
         height: 8px;
       }
       .nav-submenu-item {
-        display: block;
-        padding: 8px 16px;
-        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 14px;
+        font-size: 15px;
         line-height: 1.5;
         color: #333;
+        border-radius: 999px;
         white-space: nowrap;
+        .nav-submenu-icn {
+          display: inline-flex;
+          margin-right: 6px;
+          color: #999;
+          svg {
+            width: 16px;
+            height: 16px;
+            display: block;
+          }
+        }
         &:hover {
-          background-color: #f7f7f7;
+          background-color: #f5f5f5;
         }
       }
     }
     &:hover .nav-submenu,
     &.open .nav-submenu {
-      display: block;
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0) scale(1);
+      transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s;
+      pointer-events: auto;
     }
   }
   @media screen and (max-width: 600px){
@@ -425,6 +451,23 @@
   #nav {
     .menu-grouped {
       display: none;
+    }
+    /* Mobile flat menu: horizontal scroll track (capsule rail). Items never
+       wrap; overflow scrolls sideways. The right-edge fade (mask) shows only
+       when there is more to scroll, and disappears at the end. */
+    .menu-flat {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+      .nav-menu { flex-shrink: 0; }
+      &.is-scrollable:not(.at-end) {
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
+      }
     }
   }
   .nav-hamburger {

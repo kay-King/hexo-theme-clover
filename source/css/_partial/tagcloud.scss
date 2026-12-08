@@ -45,6 +45,23 @@
   font-weight: 600;
   margin: 0;
 }
+/* Single category title: big bold name + small grey count on one line. */
+.sort-title--cat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  .sort-title-name {
+    font-size: 26px;
+    line-height: 34px;
+    font-weight: 700;
+  }
+  .sort-title-count {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #999;
+  }
+}
 
 .sort-card {
   background-color: white;
@@ -53,6 +70,89 @@
   @media screen and (max-width: 600px) {
     padding: 20px;
     margin-top: 10px;
+  }
+}
+
+/* Category switcher: capsule bar above the list. Mobile: one horizontal
+   scroll row with a right fade hint. Desktop (min-width: 769px): capsules
+   wrap into a multi-row wall. >15 categories: first 2 rows + expand button. */
+.cat-switcher-wrap {
+  margin: 0 0 20px;
+}
+/* Divider below the capsule bar (single category page only, where the bar
+   is the first thing in the card): a hairline separating the switcher from
+   the title below, as in the reference. */
+.sort-card > .cat-switcher-wrap:first-child {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 16px;
+}
+/* On the index page the switcher follows the title, so it needs a gap there;
+   on a single category page it is the first thing in the card. */
+.sort-title + .cat-switcher-wrap {
+  margin-top: 16px;
+}
+.cat-switcher {
+  display: flex;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &.is-scrollable:not(.at-end) {
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+  &.is-collapsed {
+    max-height: 76px;
+    overflow: hidden;
+  }
+  @media screen and (min-width: 769px) {
+    flex-wrap: wrap;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+.cat-switcher-item {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #f5f5f5;
+  color: #333;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  &:hover {
+    background-color: #ececec;
+  }
+  &.z-active {
+    background-color: #333;
+    color: #fff;
+    &:hover {
+      background-color: #333;
+    }
+  }
+}
+/* Expand button only matters on desktop (wrap mode); on mobile the row
+   scrolls, so there is nothing to expand. */
+.cat-switcher-more {
+  display: none;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: #f5f5f5;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  border: none;
+  cursor: pointer;
+  &:hover {
+    background-color: #ececec;
+  }
+  @media screen and (min-width: 769px) {
+    display: inline-block;
   }
 }
 
@@ -66,10 +166,10 @@
   }
   .sort-item {
     display: flex;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     .sort-item-img {
-      width: 151px;
-      height: 80px;
+      width: 76px;
+      height: 76px;
       flex-shrink: 0;
       margin-right: 12px;
       border-radius: 12px;
@@ -87,49 +187,40 @@
     .sort-item-info {
       flex: 1;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .sort-item-title {
-      display: block;
-      font-size: 14px;
-      line-height: 19px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 16px;
+      line-height: 22px;
       font-weight: 600;
       color: #333;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       &:hover {
         color: #f0534e;
       }
     }
-    .sort-item-tags {
-      margin-top: 8px;
-      font-size: 12px;
+    .sort-item-meta {
+      font-size: 13px;
       line-height: 18px;
-      a {
+      color: #999;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      .sort-item-sep {
+        margin: 0 6px;
+      }
+      .sort-item-tags a {
         color: #999;
-        margin-right: 10px;
+        margin-right: 8px;
         &:hover {
           color: #f0534e;
         }
       }
-    }
-    .sort-item-date {
-      margin-top: 4px;
-      font-size: 12px;
-      line-height: 18px;
-      color: #999;
-    }
-  }
-  @media screen and (min-width: 601px) {
-    .sort-item-title {
-      font-size: 16px;
-      line-height: 22px;
-    }
-    .sort-item-tags {
-      font-size: 14px;
-    }
-    .sort-item-date {
-      font-size: 13px;
     }
   }
 }

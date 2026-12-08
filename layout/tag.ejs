@@ -1,27 +1,25 @@
+<%
+  // All tags, most posts first, for the switcher bar (same capsule switcher
+  // as the category page; the partial is shared, it only needs items with
+  // name / path / length).
+  var tags = site.tags ? _.orderBy(site.tags.toArray(), 'length', 'desc') : [];
+%>
 <% if (page.tag) { %>
-  <section class="tagcloud">
-    <%- tagcloud({
-    min_font: 14,
-    max_font: 14,
-    amount: 300,
-    show_count: true,
-    transform: function(name) { return '# ' + name; },
-    }) %>
-  </section>
+  <!-- Single tag: compact capsule switcher on top (like the category page),
+       active tag dark so you can tell which one is selected; the bulky tag
+       cloud is gone. -->
   <section class="sort-card">
-    <h1 class="sort-title"><%= page.tag %></h1>
+    <%- partial('_partial/cat-switcher', { cats: tags, active: page.tag, prefix: '#' }) %>
+    <h1 class="sort-title sort-title--cat">
+      <span class="sort-title-name">#<%= page.tag %></span>
+      <span class="sort-title-count">共 <%= page.posts.length %> 篇</span>
+    </h1>
     <%- partial('_partial/sort-list', { posts: page.posts }) %>
   </section>
   <%- partial('_partial/pagination') %>
 <% } else { %>
-  <section class="tagcloud">
-    <h1 class="title">标签</h1>
-    <%- tagcloud({
-    min_font: 14,
-    max_font: 14,
-    amount: 300,
-    show_count: true,
-    transform: function(name) { return '# ' + name; },
-    }) %>
+  <section class="sort-card">
+    <h1 class="sort-title">标签 · 共 <%= tags.length %> 个</h1>
+    <%- partial('_partial/cat-switcher', { cats: tags, active: null, prefix: '#' }) %>
   </section>
 <% } %>

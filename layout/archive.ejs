@@ -1,5 +1,12 @@
 <section class="archive">
-  <% 
+  <%
+  // True post count per year, from ALL posts (not just this page's slice,
+  // so a year split across pages still shows its full total).
+  var yearCounts = {};
+  _.forEach(site.posts.data, function (post) {
+    var y = post.date.format('YYYY');
+    yearCounts[y] = (yearCounts[y] || 0) + 1;
+  });
   var groupPosts = _.groupBy(page.posts.data, function (post) {
     return post.date.format('YYYY');
   });
@@ -16,11 +23,12 @@
   <% _.forEach(groupPosts, function (group) { %>
     <section class="archive-category">
       <h1 class="title"><%= group.year %></h1>
+      <p class="subtitle"><%= group.year %> 年 · 共 <%= yearCounts[group.year] || group.posts.length %> 篇</p>
       <ul class="menu">
         <% _.forEach(group.posts, function(item) { %>
           <li>
             <a href="<%- url_for(item.path) %>"><%= item.title %></a>
-            <span class="date"><%- date(item.date, 'YYYY年M月D日') %></span>
+            <span class="date"><%- date(item.date, 'MM-DD') %></span>
           </li>
         <% }); %>
       </ul>

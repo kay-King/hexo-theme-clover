@@ -1,0 +1,19 @@
+<%
+  // Category/tag switcher: all items + counts as capsules.
+  // Expects locals: cats (array, ordered by post count desc),
+  // active (current item name, or null on the index page),
+  // prefix (optional, e.g. '#' for tags; categories use none).
+  // >15 items: default to the first 2 rows + an expand button (see theme-js).
+  var collapse = cats && cats.length > 15;
+  var prefix = (typeof prefix !== 'undefined') ? prefix : '';
+%>
+<div class="cat-switcher-wrap">
+  <div class="cat-switcher<%= collapse ? ' is-collapsed' : '' %>">
+    <% _.forEach(cats, function (cat) { %>
+      <a href="<%- url_for(cat.path) %>" class="cat-switcher-item<%= active === cat.name ? ' z-active' : '' %>"><%= prefix %><%= cat.name %> <%= cat.length %></a>
+    <% }); %>
+  </div>
+  <% if (collapse) { %>
+    <button type="button" class="cat-switcher-more">展开全部 ⌄</button>
+  <% } %>
+</div>

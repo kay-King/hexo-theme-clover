@@ -1,10 +1,26 @@
+<%
+  // All categories, most posts first, for the switcher bar.
+  var cats = site.categories ? _.orderBy(site.categories.toArray(), 'length', 'desc') : [];
+%>
 <% if (page.category) { %>
+  <%
+    var curCat = site.categories ? site.categories.findOne({ name: page.category }) : null;
+    var curCount = curCat ? curCat.length : page.posts.length;
+  %>
   <section class="sort-card">
-    <h1 class="sort-title">分类 - <%= page.category %></h1>
+    <%- partial('_partial/cat-switcher', { cats: cats, active: page.category }) %>
+    <h1 class="sort-title sort-title--cat">
+      <span class="sort-title-name"><%= page.category %></span>
+      <span class="sort-title-count">共 <%= curCount %> 篇</span>
+    </h1>
     <%- partial('_partial/sort-list', { posts: page.posts }) %>
   </section>
 <% } else { %>
-  <% 
+  <section class="sort-card">
+    <h1 class="sort-title">分类 · 共 <%= cats.length %> 个</h1>
+    <%- partial('_partial/cat-switcher', { cats: cats, active: null }) %>
+  </section>
+  <%
     var CLOVER_OTHERS = '__CLOVER_OTHERS';
     var totalPosts = _.orderBy(site.posts.data, function (post) {
       return post.categories.data[0] ? post.categories.data[0].name : CLOVER_OTHERS;
