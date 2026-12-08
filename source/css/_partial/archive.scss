@@ -1,6 +1,7 @@
 .archive {
   padding: 40px 48px;
   background-color: white;
+  margin-bottom: 14px;
   @media screen and (max-width: 600px){
     padding: 20px;
   }
@@ -8,21 +9,20 @@
 
 .archive-category {
   > .title {
-    font-size: 24px;
-    line-height: 34px;
+    font-size: 20px;
+    line-height: 28px;
     font-weight: 600;
   }
   > .menu {
     margin-bottom: 36px;
     > li {
       margin-top: 10px;
-      font-size: 15px;
-      line-height: 22px;
+      font-size: 14px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      line-height: 24px;
+      line-height: 22px;
       > a {
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -35,7 +35,7 @@
       }
       > span {
         opacity: .45;
-        font-size: 14px;
+        font-size: 13px;
         min-width: 110px;
         text-align: left;
         white-space: nowrap;

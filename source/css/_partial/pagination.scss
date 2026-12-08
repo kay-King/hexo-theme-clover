@@ -1,12 +1,17 @@
 .pagination {
-  padding: 20px;
+  padding: 10px 20px;
   background-color: white;
   text-align: center;
-  > .prev, > .next {
-    margin: 0 10px;
+  > .prev, > .next, > .page-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px;
+    margin: 0 2px;
   }
   > .page-number {
-    margin: 0 10px;
     &.current {
       text-decoration: underline;
     }

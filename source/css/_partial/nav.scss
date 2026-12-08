@@ -77,13 +77,13 @@
     line-height: 22px;
     color: #333;
     margin-left: 24px;
+    padding: 6px 12px;
     &:first-child {
       margin-left: 0;
     }
     &.z-active {
       background-color: #f5f5f5;
       border-radius: 8px;
-      padding: 6px 12px;
     }
     @media screen and (max-width: 600px){
       margin-left: 10px;
