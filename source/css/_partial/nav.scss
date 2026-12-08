@@ -159,7 +159,7 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       padding: 6px 0;
       z-index: 100;
-      text-align: left;
+      text-align: center;
       /* bridge the 8px gap above the menu: without it the mouse leaves
          .nav-dropdown while moving down to the menu, so hover could never
          reach it and only a click kept it open. */

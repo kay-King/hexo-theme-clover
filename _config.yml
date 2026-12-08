@@ -1,6 +1,6 @@
 # Stylesheet version (?v=). Bump after any CSS change so browsers and
 # the CDN fetch the new stylesheet instead of serving the cached one.
-css_version: 20261208l
+css_version: 20261208m
 
 # Custom nav
 nav:

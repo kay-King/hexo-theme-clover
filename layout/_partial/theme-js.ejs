@@ -96,6 +96,15 @@
       document.querySelectorAll('.nav-dropdown.open').forEach(function (d) { d.classList.remove('open'); });
     }
   });
+  // Hovering one dropdown closes any other left open by a click, so two
+  // menus can never be visible at once (click-open + hover-open overlapped).
+  document.querySelectorAll('.nav-dropdown').forEach(function (dd) {
+    dd.addEventListener('mouseenter', function () {
+      document.querySelectorAll('.nav-dropdown.open').forEach(function (d) {
+        if (d !== dd) d.classList.remove('open');
+      });
+    });
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       document.querySelectorAll('.nav-dropdown.open').forEach(function (d) { d.classList.remove('open'); });
