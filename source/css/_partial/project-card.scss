@@ -19,9 +19,9 @@
   > .ctnWrap {
     flex: 1;
     > .title {
-      font-weight: 600;
-      font-size: 28px;
-      line-height: 40px;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 36px;
       &:hover {
         opacity: 1;
         color: #f0534e;
@@ -29,13 +29,13 @@
     }
     > .desc {
       font-size: 16px;
-      line-height: 30px;
+      line-height: 28px;
       margin-top: 20px;
       margin-bottom: 15px;
     }
     > .sub {
-      font-size: 16px;
-      line-height: 30px;
+      font-size: 14px;
+      line-height: 24px;
       opacity: .5;
     }
   }

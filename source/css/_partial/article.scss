@@ -1,16 +1,16 @@
 $brand-color: #f0534e;
 .article {
-  margin: 64px 0 80px;
-  padding: 80px 100px 0;
+  margin: 32px 0 48px;
+  padding: 40px 48px 0;
   background-color: white;
   color: #333;
   font-size: 16px;
-  line-height: 30px;
+  line-height: 28px;
   > .title {
-    font-size: 28px;
-    line-height: 40px;
+    font-size: 36px;
+    line-height: 47px;
     margin-bottom: 10px;
-    font-weight: 600;
+    font-weight: 700;
   }
   > .sub {
     opacity: .5;
@@ -160,6 +160,27 @@ $brand-color: #f0534e;
     margin: 20px 0;
     > footer {
       padding: 10px 0;
+      display: flex;
+      > .link {
+        float: none;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        max-width: calc(50% - 8px);
+        &.f-fr {
+          margin-left: auto;
+          .link-title {
+            text-align: right;
+          }
+        }
+        .link-title {
+          flex: 1;
+          min-width: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
     }
   }
 }
