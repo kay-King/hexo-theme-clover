@@ -22,4 +22,7 @@
       <a href="<%- url_for(post.next.path) %>" class="link f-fr"><%= post.next.title %>⟶</a>
     <% } %>
   </footer>
+  <% if (post.comments !== false) { %>
+    <%- partial('giscus') %>
+  <% } %>
 </section>

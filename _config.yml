@@ -82,3 +82,17 @@ node_sass:
   outputStyle: expanded
   precision: 5
   sourceComments: false
+# Giscus comments (https://giscus.app)
+# Needs a public repo with Discussions enabled and the giscus app installed.
+# The repo below is already set up for this blog (Discussions on, app installed).
+giscus:
+  enable: true
+  repo: kay-King/blog-comments
+  repo_id: R_kgDOWKJdqg
+  category: General
+  category_id: DIC_kwDOWKJdqs4DM4rM
+  mapping: og:title
+  lang: zh-CN
+  theme: light
+  reactions_enabled: '1'
+  input_position: bottom
