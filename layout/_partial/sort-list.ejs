@@ -19,7 +19,8 @@
       <div class="sort-item">
         <% var coverImg = (post.photos && post.photos[0]) || post.cover; %>
         <% if (coverImg) { %>
-          <a class="sort-item-img" href="<%- url_for(post.path) %>"><img src="<%= coverImg %>" alt=""></a>
+          <% var thumbImg = coverImg.replace(/\.(jpe?g|png|webp)(\?.*)?$/i, '-thumb.webp$2'); %>
+          <a class="sort-item-img" href="<%- url_for(post.path) %>"><img src="<%= thumbImg %>" onerror="this.onerror=null;this.src='<%= coverImg %>'" alt=""></a>
         <% } %>
         <div class="sort-item-info">
           <a class="sort-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>

@@ -1,6 +1,7 @@
 .pagination {
   padding: 10px 20px;
-  background-color: white;
+  background-color: transparent;
+  box-shadow: none;
   text-align: center;
   > .prev, > .next, > .page-number {
     display: inline-flex;
