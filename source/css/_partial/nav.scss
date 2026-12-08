@@ -11,7 +11,7 @@
     display: flex;
     align-items: center;
     > .title {
-      font-size: 32px;
+      font-size: 28px;
       line-height: 1.18;
       color: #333;
       font-family: "Noto Sans SC", sans-serif;
@@ -73,7 +73,7 @@
   .nav-menu {
     display: inline-block;
     font-family: "Noto Serif SC", serif;
-    font-size: 17px;
+    font-size: 15px;
     line-height: 22px;
     color: #333;
     margin-left: 24px;
@@ -87,7 +87,7 @@
     }
     @media screen and (max-width: 600px){
       margin-left: 10px;
-      font-size: 18px;
+      font-size: 15px;
     }
   }
   .nav-icn {
@@ -225,7 +225,7 @@
       }
     }
     > .header > .title {
-      font-size: 30px;
+      font-size: 28px;
     }
     > .icons {
       order: 2;

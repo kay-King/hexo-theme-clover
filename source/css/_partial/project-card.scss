@@ -25,16 +25,16 @@
       overflow: hidden;
       text-overflow: ellipsis;
       font-weight: 700;
-      font-size: 22px;
-      line-height: 30px;
+      font-size: 20px;
+      line-height: 28px;
       &:hover {
         opacity: 1;
         color: #f0534e;
       }
     }
     > .desc {
-      font-size: 16px;
-      line-height: 28px;
+      font-size: 15px;
+      line-height: 26px;
       margin-top: 20px;
       margin-bottom: 15px;
     }
@@ -85,8 +85,8 @@
       width: 100%;
     }
     > .ctnWrap > .title {
-      font-size: 20px;
-      line-height: 28px;
+      font-size: 18px;
+      line-height: 26px;
     }
   }
 }

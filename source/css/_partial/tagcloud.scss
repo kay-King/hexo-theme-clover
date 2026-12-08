@@ -5,8 +5,8 @@
     padding: 20px;
   }
   > .title {
-    font-size: 28px;
-    line-height: 40px;
+    font-size: 24px;
+    line-height: 34px;
     font-weight: 600;
     margin-bottom: 20px;
   }
@@ -40,8 +40,8 @@
 }
 
 .sort-title {
-  font-size: 22px;
-  line-height: 32px;
+  font-size: 20px;
+  line-height: 28px;
   font-weight: 600;
   margin: 0;
 }
@@ -59,7 +59,7 @@
 .sort {
   margin-top: 8px;
   .sort-year {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     color: rgba(60, 60, 67, 0.8);
     margin: 16px 0 8px;
@@ -114,8 +114,8 @@
   }
   @media screen and (min-width: 601px) {
     .sort-item-title {
-      font-size: 18px;
-      line-height: 24px;
+      font-size: 16px;
+      line-height: 22px;
     }
     .sort-item-tags {
       font-size: 14px;
