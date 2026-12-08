@@ -23,20 +23,11 @@
     }, []);
     groupPosts = _.orderBy(groupPosts, 'category', 'asc');
   %>
-  <section class="archive">
-    <% _.forEach(groupPosts, function (group) { %>
-      <section class="archive-category">
-        <h1 class="title"><%= group.category === CLOVER_OTHERS ? __('other_category') : group.category %></h1>
-        <ul class="menu">
-          <% _.forEach(group.posts, function(item) { %>
-            <li>
-              <a href="<%- url_for(item.path) %>"><%= item.title %></a>
-              <span class="date"><%- date(item.date, 'YYYY年M月D日') %></span>
-            </li>
-          <% }); %>
-        </ul>
-      </section>
-    <% }); %>
-  </section>
+  <% _.forEach(groupPosts, function (group) { %>
+    <section class="sort-card">
+      <h1 class="sort-title"><%= group.category === CLOVER_OTHERS ? __('other_category') : group.category %></h1>
+      <%- partial('_partial/sort-list', { posts: { data: group.posts } }) %>
+    </section>
+  <% }); %>
 <% } %>
 <%- partial('_partial/pagination') %>
