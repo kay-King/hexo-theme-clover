@@ -2,8 +2,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 32px 40px;
-  margin: 24px 0;
+  padding: 24px 32px;
+  margin: 16px 0;
   background-color: white;
   color: #333;
   > .imgWrap {
@@ -20,8 +20,8 @@
     flex: 1;
     > .title {
       font-weight: 700;
-      font-size: 26px;
-      line-height: 36px;
+      font-size: 22px;
+      line-height: 30px;
       &:hover {
         opacity: 1;
         color: #f0534e;
@@ -50,8 +50,8 @@
     &::after {
       content: '';
       position: absolute;
-      left: 40px;
-      right: 40px;
+      left: 32px;
+      right: 32px;
       bottom: 0;
       height: 1px;
       background-color: #e5e5e5;
@@ -64,20 +64,24 @@
         margin-bottom: 20px;
       }
       &::after {
-        left: 20px;
-        right: 20px;
+        left: 16px;
+        right: 16px;
       }
     }
   }
   @media screen and (max-width: 600px) {
     flex-direction: column;
-    padding: 20px;
-    margin: 10px 0;
+    padding: 16px;
+    margin: 8px 0;
     > .imgWrap {
       margin-left: 0;
       margin-right: 0;
       margin-bottom: 20px;
       width: 100%;
+    }
+    > .ctnWrap > .title {
+      font-size: 20px;
+      line-height: 28px;
     }
   }
 }

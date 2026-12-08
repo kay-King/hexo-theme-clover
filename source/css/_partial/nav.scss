@@ -1,9 +1,9 @@
 #nav {
-  margin-bottom: 36px;
+  margin-bottom: 28px;
   > .header {
     margin-bottom: 10px;
     > .title {
-      font-size: 50px;
+      font-size: 44px;
       line-height: 1.18;
       color: #333;
       font-family: "Yuji Syuku", "Zen Old Mincho", "Noto Serif JP", serif;
@@ -117,6 +117,17 @@
       padding: 6px 0;
       z-index: 100;
       text-align: left;
+      /* bridge the 8px gap above the menu: without it the mouse leaves
+         .nav-dropdown while moving down to the menu, so hover could never
+         reach it and only a click kept it open. */
+      &::before {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: 0;
+        right: 0;
+        height: 8px;
+      }
       .nav-submenu-item {
         display: block;
         padding: 8px 16px;
@@ -137,6 +148,9 @@
   @media screen and (max-width: 600px){
     text-align: center;
     margin-bottom: 20px;
+    > .header > .title {
+      font-size: 34px;
+    }
     > .ctnWrap {
       justify-content: space-around;
     }
