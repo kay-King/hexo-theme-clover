@@ -11,7 +11,7 @@
       font-size: 32px;
       line-height: 1.18;
       color: #333;
-      font-family: "Yuji Syuku", "Zen Old Mincho", "Noto Serif JP", serif;
+      font-family: "Cardo", "Noto Serif SC", serif;
       font-weight: 400;
       letter-spacing: 0.025em;
       &:hover {
@@ -35,36 +35,37 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
+    flex: 1;
     > .menu {
       // min-width: 320px;
       text-align: right;
     }
-    > .menu-grouped {
-      order: 1;
-    }
-    > .icons {
-      order: 2;
-      display: flex;
-      align-items: center;
-      margin-left: 20px;
-      padding-left: 20px;
-      border-left: 1px solid #e5e5e5;
-    }
-    > .menu-flat {
-      order: 3;
-    }
     @media screen and (max-width: 600px){
       flex-direction: column;
+      align-items: flex-start;
       > .menu {
-        text-align: center;
-        margin-top: 10px;
-      }
-      > .icons {
-        border-left: none;
-        margin-left: 0;
-        padding-left: 0;
+        text-align: left;
+        margin-top: 8px;
       }
     }
+  }
+  /* icons are a direct #nav child now: desktop they sit right of the menus
+     (divider), mobile they join the header row, in sequence. */
+  > .icons {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-left: 20px;
+    padding-left: 20px;
+    border-left: 1px solid #e5e5e5;
+  }
+  /* overflow icons (scheme A): on desktop they just join the row and the
+     ... button stays hidden; on mobile they hide behind the ... bubble. */
+  .nav-more-btn {
+    display: none;
+  }
+  .icons-more {
+    display: contents;
   }
   .nav-menu {
     display: inline-block;
@@ -89,8 +90,12 @@
   .nav-icn {
     margin-right: 15px;
     line-height: 24px;
+    color: #999;
     &:last-child {
       margin-right: 0;
+    }
+    &:hover {
+      color: #666;
     }
     img {
       width: 16px;
@@ -115,7 +120,7 @@
     border: none;
     padding: 0;
     cursor: pointer;
-    color: #333;
+    color: #999;
   }
   .nav-dropdown {
     position: relative;
@@ -159,7 +164,7 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       padding: 6px 0;
       z-index: 100;
-      text-align: center;
+      text-align: left;
       /* bridge the 8px gap above the menu: without it the mouse leaves
          .nav-dropdown while moving down to the menu, so hover could never
          reach it and only a click kept it open. */
@@ -189,21 +194,60 @@
     }
   }
   @media screen and (max-width: 600px){
-    display: block;
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: left;
     margin-bottom: 20px;
     > .header {
-      margin-bottom: 10px;
-      justify-content: center;
+      flex: 1;
+      order: 1;
+      margin-bottom: 0;
+      justify-content: flex-start;
     }
     > .header .site-logo {
-      display: none;
+      display: block;
+      margin-right: 8px;
+      img {
+        width: 28px;
+        height: 28px;
+      }
     }
     > .header > .title {
-      font-size: 34px;
+      font-size: 30px;
+    }
+    > .icons {
+      order: 2;
+      border-left: none;
+      margin-left: 0;
+      padding-left: 0;
+      .nav-icn {
+        margin-right: 12px;
+      }
+      .nav-more-btn {
+        display: block;
+      }
+      .icons-more {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        background: #fff;
+        border: 1px solid #ececec;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        padding: 10px 14px;
+        z-index: 150;
+        &.open {
+          display: flex;
+          align-items: center;
+        }
+      }
     }
     > .ctnWrap {
-      justify-content: space-around;
+      order: 3;
+      flex-basis: 100%;
+      justify-content: flex-start;
     }
   }
 }
@@ -305,22 +349,18 @@
 
 @media screen and (max-width: 600px) {
   #nav {
-    > .header {
-      position: relative;
-    }
     .menu-grouped {
       display: none;
     }
   }
   .nav-hamburger {
     display: block;
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    position: static;
+    transform: none;
+    margin-right: 4px;
     background: none;
     border: none;
-    padding: 8px;
+    padding: 8px 4px 8px 0;
     font-size: 22px;
     line-height: 1;
     color: #333;

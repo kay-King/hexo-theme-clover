@@ -9,3 +9,9 @@ a {
 body {
   font-family: "Cardo", "Noto Serif SC", serif;
 }
+
+/* The page background is white now, so the white content cards need a
+   hairline border to stay visible as cards. */
+.project-card, .article, .archive, .about, .tagcloud, .sort-card, .pagination {
+  border: 1px solid #ececec;
+}
