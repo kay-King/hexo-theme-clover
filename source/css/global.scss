@@ -8,10 +8,15 @@ a {
 
 body {
   font-family: "Cardo", "Noto Serif SC", serif;
+  /* The full-bleed header uses vw units; keep it from ever adding a
+     horizontal scrollbar when a vertical scrollbar is present. */
+  overflow-x: hidden;
 }
 
-/* The page background is white now, so the white content cards need a
-   hairline border to stay visible as cards. */
+/* Content blocks read as cards: soft rounded corners + a subtle shadow
+   so they stand off the grey page background as discrete cards. */
 .project-card, .article, .archive, .about, .tagcloud, .sort-card, .pagination {
-  border: 1px solid #ececec;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
+

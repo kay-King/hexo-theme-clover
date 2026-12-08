@@ -1,6 +1,6 @@
 # Stylesheet version (?v=). Bump after any CSS change so browsers and
 # the CDN fetch the new stylesheet instead of serving the cached one.
-css_version: 20261208n
+css_version: 20261208r
 
 # Custom nav
 nav:
@@ -10,7 +10,7 @@ favicon: ""
 
 # Custom background
 background:
-  color: "#ffffff"
+  color: "#eff0f6"
   image: ""
 
 # Social media

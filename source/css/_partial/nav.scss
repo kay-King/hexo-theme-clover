@@ -3,6 +3,15 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 28px;
+  /* White header band, separated from the grey content zone by a divider. */
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 16px calc(50vw - 50%) 12px;
+  /* Full-bleed: the white band spans the whole viewport row, while the
+     inner content stays aligned with the 800px container. On narrow
+     screens this reduces to the container's 15px padding. */
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   > .header {
     margin-bottom: 0;
     display: flex;
@@ -11,8 +20,8 @@
       font-size: 32px;
       line-height: 1.18;
       color: #333;
-      font-family: "Cardo", "Noto Serif SC", serif;
-      font-weight: 400;
+      font-family: "Noto Sans SC", sans-serif;
+      font-weight: 700;
       letter-spacing: 0.025em;
       &:hover {
         opacity: .7;
@@ -45,7 +54,7 @@
       align-items: flex-start;
       > .menu {
         text-align: left;
-        margin-top: 8px;
+        margin-top: 0;
       }
     }
   }
@@ -69,7 +78,7 @@
   }
   .nav-menu {
     display: inline-block;
-    font-family: BebasNeue;
+    font-family: "Noto Serif SC", serif;
     font-size: 17px;
     line-height: 22px;
     color: #333;
@@ -248,6 +257,21 @@
       order: 3;
       flex-basis: 100%;
       justify-content: flex-start;
+      position: relative;
+      margin-top: 12px;
+      padding-top: 10px;
+      /* Hairline between the title row and the menu row (reference has
+         one; ours did not). Stretched -15px each side to reach the
+         viewport edges, matching #nav's 15px mobile padding. */
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -15px;
+        right: -15px;
+        height: 1px;
+        background-color: #e5e5e5;
+      }
     }
   }
 }
