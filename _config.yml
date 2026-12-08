@@ -19,7 +19,7 @@ background:
 # To add another platform, drop its SVG into source/images/social/
 # and add its key to the svgIcons map in layout/_partial/nav.ejs.
 social:
-  GitHub: https://github.com/kay-King
+  # GitHub: ""
   # Dribbble: ""
   # Behance: ""
   # Lofter: ""
@@ -34,7 +34,7 @@ rss: /atom.xml
 
 # Custom footer
 mail: ""
-copyright: © White Black 版权所有
+copyright: ""
 
 # Custom menu. You can specific the path or the card style (only useful for category page).
 # Two kinds of card style: 'project-card', 'article-card',
@@ -53,7 +53,7 @@ menu:
     标签: /tags/
   我的:
     关于: /about/
-    图集: https://kingbook.notion.site/2642110cb5f580c68873f6f16b30cbcf
+    # 图集: ""
     随便逛逛: javascript:toRandomPost()
 
 # Specific default categories or tags of home page.
@@ -83,14 +83,15 @@ node_sass:
   precision: 5
   sourceComments: false
 # Giscus comments (https://giscus.app)
-# Needs a public repo with Discussions enabled and the giscus app installed.
-# The repo below is already set up for this blog (Discussions on, app installed).
+# To use it, fill in your own public repo (with Discussions enabled and the
+# giscus app installed), get repo_id/category_id from https://giscus.app,
+# then set enable: true.
 giscus:
-  enable: true
-  repo: kay-King/blog-comments
-  repo_id: R_kgDOWKJdqg
-  category: General
-  category_id: DIC_kwDOWKJdqs4DM4rM
+  enable: false
+  repo: ""
+  repo_id: ""
+  category: ""
+  category_id: ""
   mapping: og:title
   lang: zh-CN
   theme: light
