@@ -40,25 +40,10 @@ rss: /atom.xml
 mail: ""
 copyright: ""
 
-# Custom menu. You can specific the path or the card style (only useful for category page).
-# Two kinds of card style: 'project-card', 'article-card',
-# Never mind the name.
+# Custom menu lives in the site's _config.clover.yml (personal config).
+# Kept empty here so Hexo's deep merge does not resurrect the old
+# nested groups (文章 / 我的) alongside the site's flat menu.
 menu:
-  # Project:
-  #   path: /categories/Projects
-  #   card: project-card
-  # Stuffs:
-  #   path: /tags/Stuffs
-  #   card: article-card
-  首页: /
-  文章:
-    总览: /archives/
-    分类: /categories/
-    标签: /tags/
-  我的:
-    关于: /about/
-    # 图集: ""
-    随便逛逛: javascript:toRandomPost()
 
 # Specific default categories or tags of home page.
 # Post which belongs to `category` or `tag` and don't belongs to `except_category` or `except_tag` will be filtered.
