@@ -16,6 +16,15 @@ $brand-color: #f0534e;
     opacity: .5;
     margin-bottom: 20px;
   }
+  > .article-cover {
+    margin-bottom: 20px;
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+  }
   > .content {
     padding-bottom: 64px;
     h1, h2, h3, h4, h5{

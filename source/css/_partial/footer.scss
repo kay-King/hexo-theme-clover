@@ -1,14 +1,10 @@
 #footer {
-  margin-top: 80px;
+  margin-top: 48px;
   font-size: 14px;
   line-height: 22px;
   opacity: 0.8;
   color: #333;
-  .copyright {
-    float: right;
-  }
   .powered {
-    margin-top: 8px;
     text-align: center;
     a {
       color: inherit;
@@ -17,9 +13,5 @@
   @media screen and (max-width: 800px){
     margin-top: 20px;
     text-align: center;
-    .copyright {
-      display: block;
-      float: none;
-    }
   }
 }

@@ -1,16 +1,5 @@
 <footer id="footer" class="f-cf">
   <%= theme.mail %>
-  <% if (theme.social) { %>
-    <% _.forEach(theme.social, function(value, key) { %>
-      <% if (value) { %>
-        · <a href="<%= url_for(value) %>" target="_blank" class="nav-icn"><%= key %></a>
-      <% } %>
-    <% }); %>
-  <% } %>
-  <% if (theme.rss) { %>
-    · <a href="<%- url_for(theme.rss) %>" target="_blank" class="nav-icn">RSS</a>
-  <% } %>
-  <span class="copyright"><%= theme.copyright %></span>
   <div class="powered">
     <span>Powered by</span>
     <a href="https://hexo.io/" target="_blank">Hexo</a>
