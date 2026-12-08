@@ -17,7 +17,7 @@
                 if (is_current(subValue)) childActive = true;
               }); %>
               <span class="nav-menu nav-dropdown">
-                <a href="javascript:void(0);" class="nav-dropdown-toggle <%= childActive ? 'z-active' : '' %>"><%= key %><span class="nav-chevron"></span></a>
+                <a href="javascript:void(0);" class="nav-dropdown-toggle <%= childActive ? 'z-active' : '' %>"><%= key %><svg class="nav-chevron" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 9,1"/></svg></a>
                 <span class="nav-submenu">
                   <% _.forEach(value, function(subValue, subKey) {
                     subValue = subValue.path || subValue;

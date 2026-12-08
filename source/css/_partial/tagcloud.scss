@@ -59,7 +59,7 @@
 .sort {
   margin-top: 8px;
   .sort-year {
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     color: rgba(60, 60, 67, 0.8);
     margin: 16px 0 8px;
@@ -111,6 +111,12 @@
         }
       }
     }
+    .sort-item-date {
+      margin-top: 4px;
+      font-size: 12px;
+      line-height: 18px;
+      color: #999;
+    }
   }
   @media screen and (min-width: 601px) {
     .sort-item-title {
@@ -119,6 +125,9 @@
     }
     .sort-item-tags {
       font-size: 14px;
+    }
+    .sort-item-date {
+      font-size: 13px;
     }
   }
 }
