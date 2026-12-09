@@ -5,7 +5,9 @@
   <% if (coverImg) { %>
     <div class="article-cover"><img src="<%= coverImg %>" alt=""></div>
   <% } %>
-  <% var postToc = toc(post.content, {list_number: false, max_depth: 3}); %>
+  <% var tocCfg = theme.toc || {}; %>
+  <% var tocEnable = tocCfg.enable !== false && post.toc !== false; %>
+  <% var postToc = tocEnable ? toc(post.content, {list_number: false, min_depth: tocCfg.min_depth || 1, max_depth: tocCfg.max_depth || 3}) : ''; %>
   <% if (postToc) { %>
     <nav class="post-toc">
       <div class="post-toc-title">目录</div>

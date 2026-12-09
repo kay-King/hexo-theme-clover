@@ -1,6 +1,6 @@
 # Stylesheet version (?v=). Bump after any CSS change so browsers and
 # the CDN fetch the new stylesheet instead of serving the cached one.
-css_version: 20261209l
+css_version: 20261209i
 
 # Custom nav
 nav:
@@ -71,6 +71,18 @@ node_sass:
   outputStyle: expanded
   precision: 5
   sourceComments: false
+# Table of contents (文章目录). Per-article front-matter `toc: false` hides it.
+toc:
+  enable: true
+  min_depth: 1
+  max_depth: 3
+
+# Code highlight theme (highlight.js 11.9.0, bootcss CDN).
+# Light themes: github (default), atom-one-light, vs, xcode, default,
+# stackoverflow-light. Change the name below to switch.
+highlight:
+  theme: github
+
 # Giscus comments (https://giscus.app)
 # To use it, fill in your own public repo (with Discussions enabled and the
 # giscus app installed), get repo_id/category_id from https://giscus.app,
