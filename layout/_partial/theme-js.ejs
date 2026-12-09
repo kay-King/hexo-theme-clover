@@ -482,8 +482,39 @@
   if (searchClose) searchClose.addEventListener('click', closeSearch);
   if (searchOverlay) searchOverlay.addEventListener('click', function (e) { if (e.target === searchOverlay) closeSearch(); });
   if (searchInput) searchInput.addEventListener('input', function () { doSearch(searchInput.value); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && searchOverlay.classList.contains('open')) closeSearch();
-  });
+  // TOC sidebar scroll-spy (copied from yesbetter/instapaper): highlight
+  // the section you are reading, and keep it centered in the sidebar
+  // when the sidebar itself is scrollable.
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-sidebar .toc-link'));
+  var tocTargets = tocLinks.map(function (link) {
+    var id = decodeURIComponent(link.hash.slice(1));
+    var heading = id ? document.getElementById(id) : null;
+    return heading ? { link: link, heading: heading } : null;
+  }).filter(function (x) { return x !== null; });
+  if (tocTargets.length) {
+    var tocSidebar = document.querySelector('.toc-sidebar');
+    var tocActive = null;
+    var tocTicking = false;
+    function updateTocActive() {
+      tocTicking = false;
+      var current = tocTargets[0].link;
+      for (var i = 0; i < tocTargets.length; i++) {
+        if (tocTargets[i].heading.getBoundingClientRect().top <= 120) current = tocTargets[i].link;
+        else break;
+      }
+      if (current !== tocActive) {
+        if (tocActive) tocActive.classList.remove('active');
+        current.classList.add('active');
+        tocActive = current;
+        if (tocSidebar && tocSidebar.scrollHeight > tocSidebar.clientHeight) {
+          tocSidebar.scrollTo({ top: current.offsetTop - tocSidebar.clientHeight / 2 });
+        }
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (!tocTicking) { tocTicking = true; requestAnimationFrame(updateTocActive); }
+    }, { passive: true });
+    updateTocActive();
+  }
 })();
 </script>

@@ -8,9 +8,14 @@
   <% var tocCfg = theme.toc || {}; %>
   <% var tocEnable = tocCfg.enable !== false && post.toc !== false; %>
   <% var postToc = tocEnable ? toc(post.content, {list_number: false, min_depth: tocCfg.min_depth || 1, max_depth: tocCfg.max_depth || 3}) : ''; %>
-  <% if (postToc) { %>
-    <details class="post-toc" open>
-      <summary class="post-toc-title">目录</summary>
+  <% var tocCount = (postToc.match(/toc-item/g) || []).length; %>
+  <% if (postToc && tocCount >= 2) { %>
+    <aside class="toc-sidebar" aria-label="文章大纲">
+      <div class="toc-title">目录</div>
+      <%- postToc %>
+    </aside>
+    <details class="toc-inline" open>
+      <summary class="toc-title">目录</summary>
       <%- postToc %>
     </details>
   <% } %>

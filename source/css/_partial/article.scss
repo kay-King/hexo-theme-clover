@@ -197,20 +197,40 @@ $brand-color: #f0534e;
     }
   }
 }
-.post-toc {
-  margin: 0 0 30px;
+// TOC, copied from yesbetter/instapaper: fixed sidebar on wide screens,
+// inline collapsible box on narrow screens. The sidebar only fits once
+// the 800px article leaves room on the right, so the breakpoint is 1360px
+// (instapaper uses 1240px for its 720px article).
+.toc, .toc ol {
+  padding-left: 0;
+  margin: 0;
+}
+.toc li {
+  list-style: none;
+  line-height: 1.6;
+}
+.toc .toc-child {
+  padding-left: 14px;
+}
+.toc-link {
+  display: block;
+  padding: 3px 0;
+  color: #737373;
+}
+.toc-link:hover {
+  color: #111;
+}
+.toc-inline {
+  margin-bottom: 32px;
   padding: 10px 20px;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 220px;
-  background: #f8f8f8;
   border: 1px solid #eee;
-  border-radius: 6px;
-  > .post-toc-title {
+  border-radius: 8px;
+  font-size: 15px;
+  background: #f8f8f8;
+  > .toc-title {
     font-weight: 600;
     font-size: 16px;
     line-height: 1.5;
-    margin-bottom: 8px;
     cursor: pointer;
     list-style: none;
     &::-webkit-details-marker {
@@ -229,27 +249,43 @@ $brand-color: #f0534e;
       transition: transform .2s;
     }
   }
-  &:not([open]) > .post-toc-title {
-    margin-bottom: 0;
-    &::after {
-      transform: rotate(-45deg);
+  &:not([open]) > .toc-title::after {
+    transform: rotate(-45deg);
+  }
+  .toc {
+    margin-top: 8px;
+  }
+}
+.toc-sidebar {
+  display: none;
+}
+@media screen and (min-width: 1360px) {
+  .toc-inline {
+    display: none;
+  }
+  .toc-sidebar {
+    display: block;
+    position: fixed;
+    top: 140px;
+    left: calc(50% + 448px);
+    width: 220px;
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    font-size: 14px;
+    .toc-title {
+      margin-bottom: 8px;
+      font-size: 13px;
+      letter-spacing: .05em;
+      color: #737373;
     }
-  }
-  ol {
-    margin: 0;
-    list-style: none;
-    ol {
-      margin-left: 20px;
+    .toc-link {
+      padding-left: 10px;
+      border-left: 2px solid transparent;
     }
-  }
-  li {
-    line-height: 28px;
-  }
-  a {
-    color: #555;
-    &:hover {
-      opacity: 1;
-      color: #f0534e;
+    .toc-link.active {
+      color: #111;
+      border-left-color: #0074bf;
     }
   }
 }
