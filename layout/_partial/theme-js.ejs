@@ -95,16 +95,29 @@
     if (!e.target.closest('.nav-dropdown')) {
       document.querySelectorAll('.nav-dropdown.open').forEach(function (d) { d.classList.remove('open'); });
     }
-    if (!e.target.closest('.icons-more') && !e.target.closest('.nav-more-btn')) {
-      document.querySelectorAll('.icons-more.open').forEach(function (b) { b.classList.remove('open'); });
+    if (!e.target.closest('.social-grid-popover') && !e.target.closest('.nav-more-btn')) {
+      document.querySelectorAll('.social-grid-popover.open').forEach(function (b) { b.classList.remove('open'); });
     }
   });
   // "More" social icons bubble (mobile): tap ... to show the extra icons.
   document.querySelectorAll('.nav-more-btn').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
-      var bubble = btn.parentElement.querySelector('.icons-more');
+      var bubble = btn.parentElement.querySelector('.social-grid-popover');
       if (bubble) bubble.classList.toggle('open');
+    });
+  });
+  // Sidebar social grid: tap ... to expand rows 3-4, tap 收起 to fold back.
+  document.querySelectorAll('.sb-follow-more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.sb-follow');
+      if (box) { box.classList.remove('is-collapsed'); box.classList.add('is-expanded'); }
+    });
+  });
+  document.querySelectorAll('.sb-follow-collapse').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.sb-follow');
+      if (box) { box.classList.remove('is-expanded'); box.classList.add('is-collapsed'); }
     });
   });
   // Hovering one dropdown closes any other left open by a click, so two
@@ -119,7 +132,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       document.querySelectorAll('.nav-dropdown.open').forEach(function (d) { d.classList.remove('open'); });
-      document.querySelectorAll('.icons-more.open').forEach(function (b) { b.classList.remove('open'); });
+      document.querySelectorAll('.social-grid-popover.open').forEach(function (b) { b.classList.remove('open'); });
       closeSidebar();
     }
   });

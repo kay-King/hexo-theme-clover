@@ -80,13 +80,74 @@
       flex-shrink: 0;
     }
   }
-  /* overflow icons (scheme A): on desktop they just join the row and the
-     ... button stays hidden; on mobile they hide behind the ... bubble. */
-  .nav-more-btn {
-    display: none;
+  /* Social icons "2 + ..." (scheme 7): the two most frequent icons
+     (GitHub + RSS) stay visible; the rest live in a compact grid popover.
+     5 columns x 36px cells, gap 4px, padding 8px: 10 icons = 2 rows
+     (~212x92), 3 rows ~132, 4 rows ~172. Over 20 icons the popover goes
+     6 columns (is-wide). Beyond 4 rows it scrolls inside the card.
+     Opens on hover (desktop) or on tap (.open, mobile), exactly like
+     the nav "更多" dropdown. Tooltips are the native title attribute:
+     a CSS ::after bubble would be clipped by the popover's overflow. */
+  .icons-overflow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    /* bridge the 8px gap below the button so the mouse never leaves hover
+       on its way into the popover (the popover itself scrolls, so its own
+       ::before would be clipped by overflow-y). */
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      height: 8px;
+    }
   }
-  .icons-more {
-    display: contents;
+  .social-grid-popover {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(5, 36px);
+    gap: 4px;
+    padding: 8px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    max-height: 172px;
+    overflow-y: auto;
+    z-index: 150;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s .2s;
+    pointer-events: none;
+    &.is-wide {
+      grid-template-columns: repeat(6, 36px);
+    }
+    .nav-icn {
+      margin: 0;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      &:hover {
+        background-color: #f5f5f5;
+      }
+    }
+  }
+  .icons-overflow:hover .social-grid-popover,
+  .social-grid-popover.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s;
+    pointer-events: auto;
   }
   .nav-menu {
     display: inline-block;
@@ -420,25 +481,8 @@
       .nav-icn {
         margin-right: 12px;
       }
-      .nav-more-btn {
-        display: block;
-      }
-      .icons-more {
-        display: none;
-        position: absolute;
-        top: calc(100% + 10px);
-        right: 0;
-        background: #fff;
-        border: 1px solid #ececec;
-        border-radius: 12px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-        padding: 10px 14px;
-        z-index: 150;
-        &.open {
-          display: flex;
-          align-items: center;
-        }
-      }
+      /* The grid popover keeps its base styles on mobile too; it opens
+         on tap via the .open class (no hover on touch). */
     }
     > .ctnWrap {
       order: 3;
@@ -569,17 +613,22 @@
     color: #999;
     margin-bottom: 12px;
   }
+  /* Sidebar social grid: 5 columns, locked (never 6 — at 260-280px the
+     sidebar gives each icon ~42px of tap area, the thumb-comfortable
+     minimum). Extra rows wrap automatically, same logic as the desktop
+     popover. The sidebar itself scrolls (overflow-y on .mobile-sidebar),
+     so even 4 rows never push the nav off screen. */
   .sb-follow-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
   }
   .sb-follow-icn {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 100%;
+    aspect-ratio: 1;
     border-radius: 10px;
     background-color: #f5f5f5;
     color: #666;
@@ -589,6 +638,37 @@
     svg, img {
       width: 20px;
       height: 20px;
+    }
+    &.sb-follow-more {
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #999;
+    }
+  }
+  .sb-follow-collapse {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    padding: 6px 0;
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #999;
+    cursor: pointer;
+  }
+  /* >10 items: default shows 2 rows (9 icons + the ... in the 10th cell);
+     tap ... to expand rows 3-4, tap 收起 to fold back. */
+  .sb-follow.is-collapsible {
+    &.is-collapsed .sb-follow-row .is-extra {
+      display: none;
+    }
+    &.is-expanded {
+      .sb-follow-more {
+        display: none;
+      }
+      .sb-follow-collapse {
+        display: block;
+      }
     }
   }
 }
