@@ -80,14 +80,32 @@
       flex-shrink: 0;
     }
   }
-  /* Social icons "2 + ..." (scheme 7): the two most frequent icons
-     (GitHub + RSS) stay visible; the rest live in a compact grid popover.
-     5 columns x 36px cells, gap 4px, padding 8px: 10 icons = 2 rows
-     (~212x92), 3 rows ~132, 4 rows ~172. Over 20 icons the popover goes
-     6 columns (is-wide). Beyond 4 rows it scrolls inside the card.
-     Opens on hover (desktop) or on tap (.open, mobile), exactly like
-     the nav "更多" dropdown. Tooltips are the native title attribute:
-     a CSS ::after bubble would be clipped by the popover's overflow. */
+  /* Social icons "3 + ..." (scheme 7): the three most frequent icons
+     (GitHub + RSS + first extra) stay visible; the rest live in a compact
+     grid popover. 5 columns x 36px cells, gap 4px, padding 8px: 10 icons
+     = 2 rows (~212x92), 3 rows ~132, 4 rows ~172. Over 20 icons the
+     popover goes 6 columns (is-wide). Beyond 4 rows it scrolls inside
+     the card. Opens on hover (desktop) or on tap (.open, mobile),
+     exactly like the nav "更多" dropdown. Tooltips are the native title
+     attribute: a CSS ::after bubble would be clipped by the popover's
+     overflow. The first extra icon is rendered both directly
+     (.extra-first) and as the popover's first child: on wide screens the
+     direct copy shows and the popover copy hides; on narrow screens
+     (<=360px) it flips, so the top bar drops back to 2 icons. */
+  .extra-first {
+    display: inline-flex;
+    align-items: center;
+  }
+  @media (max-width: 360px) {
+    .extra-first {
+      display: none;
+    }
+  }
+  @media (min-width: 361px) {
+    .social-grid-popover > a:first-of-type {
+      display: none;
+    }
+  }
   .icons-overflow {
     position: relative;
     display: inline-flex;

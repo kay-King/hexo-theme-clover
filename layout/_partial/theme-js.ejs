@@ -107,6 +107,29 @@
       if (bubble) bubble.classList.toggle('open');
     });
   });
+  // Hide the ... button when its popover has no visible item left. The
+  // first extra icon is duplicated: it shows directly on wide screens
+  // (and hides inside the popover) and flips on narrow screens (<=360px).
+  // With exactly one extra icon the wide-screen popover is empty, so the
+  // button must go too; on narrow screens that same icon is back inside
+  // the popover, so the button returns. Re-run on resize (rotation).
+  function layoutSocialMore() {
+    document.querySelectorAll('.icons-overflow').forEach(function (wrap) {
+      var pop = wrap.querySelector('.social-grid-popover');
+      var btn = wrap.querySelector('.nav-more-btn');
+      if (!pop || !btn) return;
+      var anyVisible = Array.prototype.some.call(pop.children, function (el) {
+        return window.getComputedStyle(el).display !== 'none';
+      });
+      btn.style.display = anyVisible ? '' : 'none';
+    });
+  }
+  var socialResizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (socialResizeTimer) clearTimeout(socialResizeTimer);
+    socialResizeTimer = setTimeout(layoutSocialMore, 120);
+  });
+  layoutSocialMore();
   // Sidebar social grid: tap ... to expand rows 3-4, tap 收起 to fold back.
   document.querySelectorAll('.sb-follow-more').forEach(function (btn) {
     btn.addEventListener('click', function () {
