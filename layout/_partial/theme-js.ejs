@@ -184,6 +184,61 @@
     updateFlatFade();
   }
 
+  // Desktop nav overflow (priority+): when top-level menu items don't fit
+  // the header width, move the excess into a "更多" dropdown. The dropdown
+  // only appears when there is overflow; otherwise the menu shows normally.
+  // Desktop only (.menu-grouped is hidden on mobile).
+  var navMenu = document.querySelector('.menu-grouped');
+  var navMore = navMenu && navMenu.querySelector('.nav-overflow');
+  var navMoreSub = navMore && navMore.querySelector('.nav-overflow-submenu');
+  if (navMenu && navMore && navMoreSub) {
+    var navItems = Array.prototype.filter.call(navMenu.children, function (el) {
+      return el !== navMore;
+    });
+    function restoreNavItems() {
+      navItems.forEach(function (el) {
+        if (el.classList.contains('nav-overflow-item')) {
+          el.classList.remove('nav-overflow-item');
+          el.classList.add('nav-menu');
+        }
+        navMenu.insertBefore(el, navMore);
+      });
+      navMore.hidden = true;
+    }
+    function layoutNavOverflow() {
+      if (window.innerWidth <= 600) {
+        restoreNavItems();
+        return;
+      }
+      restoreNavItems();
+      // scrollWidth counts the full row width (items + their margins);
+      // clientWidth is the space the header actually gives the menu.
+      if (navMenu.scrollWidth <= navMenu.clientWidth) return;
+      navMore.hidden = false;
+      // Move items from the end into "更多" until the row fits.
+      // Insert at the front so the overflow list keeps the original order.
+      var i = navItems.length - 1;
+      while (i >= 0 && navMenu.scrollWidth > navMenu.clientWidth) {
+        var el = navItems[i];
+        if (el.classList.contains('nav-dropdown')) {
+          // Dropdown group: move as-is; its capsule submenu still works.
+          navMoreSub.insertBefore(el, navMoreSub.firstChild);
+        } else {
+          el.classList.remove('nav-menu');
+          el.classList.add('nav-overflow-item');
+          navMoreSub.insertBefore(el, navMoreSub.firstChild);
+        }
+        i--;
+      }
+      if (!navMoreSub.children.length) navMore.hidden = true;
+    }
+    window.addEventListener('resize', layoutNavOverflow);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layoutNavOverflow);
+    }
+    layoutNavOverflow();
+  }
+
   // Category/tag switcher: grid-collapse. "全部 (N)" expands to show every
   // item in order with "收起" at the end; "收起" collapses back to the top 5.
   // No horizontal scrolling.

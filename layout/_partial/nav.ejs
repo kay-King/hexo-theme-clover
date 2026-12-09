@@ -78,6 +78,12 @@
           }
         }); %>
       <% } %>
+      <!-- "更多" overflow (priority+): hidden unless top-level items don't
+           fit the header width; JS moves the excess items here. -->
+      <span class="nav-menu nav-dropdown nav-overflow" hidden>
+        <a href="javascript:void(0);" class="nav-dropdown-toggle">更多<svg class="nav-chevron" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 9,1"/></svg></a>
+        <span class="nav-overflow-submenu"></span>
+      </span>
     </div>
     <!-- Mobile flat menu: rendered from theme.menu, so adding a menu item
          is one line in _config.clover.yml (like AnZhiYu). Nested groups

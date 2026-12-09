@@ -29,7 +29,7 @@
       font-size: 15px;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 16px;
       line-height: 24px;
       /* Thin divider under each row (except the last of the year), as in
          the reference: text, a small gap, a hairline, then the next row. */
@@ -60,7 +60,7 @@
       > .date {
         flex: 0 0 auto;
         white-space: nowrap;
-        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-family: "Cardo", "Noto Serif SC", serif;
         font-size: 14px;
         color: #999;
         text-align: right;

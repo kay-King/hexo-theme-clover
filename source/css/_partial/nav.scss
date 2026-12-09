@@ -1,3 +1,10 @@
+/* The `hidden` attribute is overridden by .nav-menu/.nav-dropdown setting
+   display, so force it here — otherwise the "更多" button shows even
+   when it has no overflow items. */
+[hidden] {
+  display: none !important;
+}
+
 #nav {
   display: flex;
   align-items: center;
@@ -61,6 +68,17 @@
     margin-left: 20px;
     padding-left: 20px;
     border-left: 1px solid #e5e5e5;
+  }
+  /* Desktop grouped menu: single row, never wraps. Items that don't fit
+     are moved into the "更多" overflow by JS (priority+); without nowrap
+     the row would wrap to a second line before JS could measure it. */
+  .menu-grouped {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    > * {
+      flex-shrink: 0;
+    }
   }
   /* overflow icons (scheme A): on desktop they just join the row and the
      ... button stays hidden; on mobile they hide behind the ... bubble. */
@@ -217,6 +235,83 @@
       opacity: 1;
       visibility: visible;
       transform: translateX(-50%) translateY(0) scale(1);
+      transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s;
+      pointer-events: auto;
+    }
+  }
+  /* "更多" overflow menu (priority+): a vertical dropdown list, not the
+     horizontal capsule bar. Only shown when top-level items overflow;
+     otherwise the menu displays normally. */
+  .nav-overflow {
+    .nav-overflow-submenu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      background-color: white;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      padding: 6px;
+      min-width: 140px;
+      z-index: 100;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s .2s;
+      pointer-events: none;
+      /* bridge the 8px gap above the menu */
+      &::before {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: 0;
+        right: 0;
+        height: 8px;
+      }
+      .nav-overflow-item {
+        display: flex;
+        align-items: center;
+        padding: 8px 14px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #333;
+        border-radius: 8px;
+        white-space: nowrap;
+        &:hover {
+          background-color: #f5f5f5;
+        }
+        &.z-active {
+          background-color: #f5f5f5;
+        }
+      }
+      /* A nested dropdown group that overflowed: show it as a full-width
+         row; its capsule submenu still opens on hover below it. */
+      .nav-dropdown {
+        display: block;
+        .nav-dropdown-toggle {
+          display: flex;
+          align-items: center;
+          width: 100%;
+          padding: 8px 14px;
+          font-size: 15px;
+          line-height: 1.5;
+          color: #333;
+          border-radius: 8px;
+          &:hover {
+            background-color: #f5f5f5;
+          }
+        }
+      }
+    }
+    &:hover .nav-overflow-submenu,
+    &.open .nav-overflow-submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
       transition: opacity .2s ease-out, transform .2s ease-out, visibility 0s;
       pointer-events: auto;
     }
