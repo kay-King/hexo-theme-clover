@@ -218,7 +218,7 @@
     }
     .sort-item-title {
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
       font-size: 14px;
@@ -229,23 +229,25 @@
         color: #f0534e;
       }
     }
-    .sort-item-meta {
+    .sort-item-tags {
       font-size: 13px;
       line-height: 18px;
       color: #999;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      .sort-item-sep {
-        margin: 0 6px;
-      }
-      .sort-item-tags a {
+      a {
         color: #999;
         margin-right: 8px;
         &:hover {
           color: #f0534e;
         }
       }
+    }
+    .sort-item-date {
+      font-size: 13px;
+      line-height: 18px;
+      color: #999;
     }
   }
 }

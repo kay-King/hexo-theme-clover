@@ -24,10 +24,8 @@
         <% } %>
         <div class="sort-item-info">
           <a class="sort-item-title" href="<%- url_for(post.path) %>"><%= post.title %></a>
-          <div class="sort-item-meta">
-            <span class="sort-item-date"><%- post.date.format('M月D日') %></span>
-            <% if (post.tags && post.tags.length) { %><span class="sort-item-sep">·</span><span class="sort-item-tags"><% post.tags.each(function(tag) { %><a href="<%- url_for(tag.path) %>">#<%= tag.name %></a><% }); %></span><% } %>
-          </div>
+          <% if (post.tags && post.tags.length) { %><div class="sort-item-tags"><% post.tags.each(function(tag) { %><a href="<%- url_for(tag.path) %>">#<%= tag.name %></a><% }); %></div><% } %>
+          <div class="sort-item-date"><%- post.date.format('M月D日') %></div>
         </div>
       </div>
     <% }); %>

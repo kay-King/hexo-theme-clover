@@ -25,12 +25,16 @@
   <% if (post.content && post.content.indexOf('class="mermaid"') !== -1) { %>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <% } %>
-  <footer class="f-cf">
-    <% if (post.prev) { %>
-      <a href="<%- url_for(post.prev.path) %>" class="link f-fl">⟵<span class="link-title"><%= post.prev.title %></span></a>
-    <% } %>
+  <footer class="post-pager">
     <% if (post.next) { %>
-      <a href="<%- url_for(post.next.path) %>" class="link f-fr"><span class="link-title"><%= post.next.title %></span>⟶</a>
+      <div class="pager-item">
+        <a href="<%- url_for(post.next.path) %>"><span class="pager-label">上一篇</span><span class="pager-title"><%= post.next.title %></span></a>
+      </div>
+    <% } %>
+    <% if (post.prev) { %>
+      <div class="pager-item">
+        <a href="<%- url_for(post.prev.path) %>"><span class="pager-label">下一篇</span><span class="pager-title"><%= post.prev.title %></span></a>
+      </div>
     <% } %>
   </footer>
   <% if (post.comments !== false) { %>
