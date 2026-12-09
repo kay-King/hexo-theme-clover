@@ -211,9 +211,16 @@
         return;
       }
       restoreNavItems();
+      // Hide the overflow submenu while measuring: it is absolutely
+      // positioned and would inflate scrollWidth, so the loop would move
+      // every item out and never stop. The class is removed at the end.
+      navMenu.classList.add('nav-measuring');
       // scrollWidth counts the full row width (items + their margins);
       // clientWidth is the space the header actually gives the menu.
-      if (navMenu.scrollWidth <= navMenu.clientWidth) return;
+      if (navMenu.scrollWidth <= navMenu.clientWidth) {
+        navMenu.classList.remove('nav-measuring');
+        return;
+      }
       navMore.hidden = false;
       // Move items from the end into "更多" until the row fits.
       // Insert at the front so the overflow list keeps the original order.
@@ -221,7 +228,7 @@
       while (i >= 0 && navMenu.scrollWidth > navMenu.clientWidth) {
         var el = navItems[i];
         if (el.classList.contains('nav-dropdown')) {
-          // Dropdown group: move as-is; its capsule submenu still works.
+          // Dropdown group: move as-is; its Master-Detail panel still works.
           navMoreSub.insertBefore(el, navMoreSub.firstChild);
         } else {
           el.classList.remove('nav-menu');
@@ -230,13 +237,24 @@
         }
         i--;
       }
+      navMenu.classList.remove('nav-measuring');
       if (!navMoreSub.children.length) navMore.hidden = true;
     }
     window.addEventListener('resize', layoutNavOverflow);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(layoutNavOverflow);
     }
-    layoutNavOverflow();
+    // Re-run when the window finishes loading: the header width settles
+    // only then, so the first run can measure a too-wide container and
+    // keep items that later overflow.
+    window.addEventListener('load', layoutNavOverflow);
+    // Defer the first run a frame: measuring synchronously in the body
+    // reads the header before layout settles (too-wide container).
+    if (window.requestAnimationFrame) {
+      requestAnimationFrame(layoutNavOverflow);
+    } else {
+      layoutNavOverflow();
+    }
   }
 
   // Category/tag switcher: grid-collapse. "全部 (N)" expands to show every
