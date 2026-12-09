@@ -283,16 +283,11 @@ $brand-color: #f0534e;
     display: block;
     position: fixed;
     top: 96px;
-    left: calc(50% + 416px);
+    right: calc(50% + 416px);
     width: 200px;
     max-height: calc(100vh - 200px);
     overflow-y: auto;
     scrollbar-width: thin;
-    box-sizing: border-box;
-    padding: 16px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 1px 8px rgba(0, 0, 0, .06);
     font-size: 14px;
     .toc-title {
       margin-bottom: 8px;
