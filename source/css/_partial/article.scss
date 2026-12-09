@@ -7,8 +7,8 @@ $brand-color: #f0534e;
   font-size: 15px;
   line-height: 26px;
   > .title {
-    font-size: 22px;
-    line-height: 30px;
+    font-size: 26px;
+    line-height: 36px;
     margin-bottom: 10px;
     font-weight: 700;
   }
@@ -275,19 +275,24 @@ $brand-color: #f0534e;
 .toc-sidebar {
   display: none;
 }
-@media screen and (min-width: 1360px) {
+@media screen and (min-width: 1280px) {
   .toc-inline {
     display: none;
   }
   .toc-sidebar {
     display: block;
     position: fixed;
-    top: 140px;
-    left: calc(50% + 448px);
-    width: 220px;
+    top: 96px;
+    left: calc(50% + 416px);
+    width: 200px;
     max-height: calc(100vh - 200px);
     overflow-y: auto;
     scrollbar-width: thin;
+    box-sizing: border-box;
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, .06);
     font-size: 14px;
     .toc-title {
       margin-bottom: 8px;
