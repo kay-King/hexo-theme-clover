@@ -46,7 +46,7 @@
 <nav id="nav">
   <header class="header">
     <button type="button" class="nav-hamburger" aria-label="打开菜单">☰</button>
-    <a href="<%= url_for('/') %>" class="site-logo"><img src="<%- url_for('/images/logo.png') %>" alt="logo"></a>
+    <a href="<%= url_for('/') %>" class="site-logo"><img src="<%- url_for('/images/logo.png') %>?v=<%= theme.css_version %>" alt="logo"></a>
     <a href="<%= url_for('/') %>" class="title"><%= theme.nav.title %></a>
   </header>
   <div class="ctnWrap">

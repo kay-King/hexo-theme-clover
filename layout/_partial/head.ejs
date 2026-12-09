@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <%- open_graph({twitter_id: theme.twitter, google_plus: theme.google_plus, fb_admins: theme.fb_admins, fb_app_id: theme.fb_app_id}) %>
   <% if (theme.favicon){ %>
-    <link rel="icon" href="<%- theme.favicon %>">
+    <link rel="icon" href="<%- theme.favicon %>?v=<%= theme.css_version %>">
   <% } %>
   <link rel="stylesheet" href="//cdn.bootcss.com/highlight.js/11.9.0/styles/<%= (theme.highlight && theme.highlight.theme) || 'github' %>.min.css">
   <script src="//cdn.bootcss.com/highlight.js/11.9.0/highlight.min.js"></script>
