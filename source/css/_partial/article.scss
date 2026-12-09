@@ -200,6 +200,9 @@ $brand-color: #f0534e;
 .post-toc {
   margin: 0 0 30px;
   padding: 20px 24px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 220px;
   background: #f8f8f8;
   border: 1px solid #eee;
   border-radius: 6px;
