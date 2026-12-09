@@ -295,13 +295,17 @@ $brand-color: #f0534e;
       letter-spacing: .05em;
       color: #737373;
     }
+    .toc {
+      border-left: 1px solid #e5e5e5;
+    }
     .toc-link {
       padding-left: 10px;
       border-left: 2px solid transparent;
+      margin-left: -1px;
     }
     .toc-link.active {
       color: #111;
-      border-left-color: #0074bf;
+      border-left-color: #c28558;
     }
   }
 }
