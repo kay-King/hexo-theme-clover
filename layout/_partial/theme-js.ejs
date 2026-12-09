@@ -99,6 +99,47 @@
       document.querySelectorAll('.social-grid-popover.open').forEach(function (b) { b.classList.remove('open'); });
     }
   });
+  // "查看更多" (category / tag pages): fetch the next page and append its
+  // items inline. Year headers merge: a fetched year that continues the
+  // last year on this page drops its header, the items just continue.
+  // If the fetch fails, fall back to navigating to the next page.
+  document.querySelectorAll('.load-more-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var nextUrl = btn.getAttribute('data-next');
+      if (!nextUrl || btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = '加载中…';
+      fetch(nextUrl, { credentials: 'same-origin' })
+        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var fetchedSort = doc.querySelector('.sort');
+          var currentSort = document.querySelector('.sort');
+          if (!fetchedSort || !currentSort) throw new Error('no .sort');
+          var years = currentSort.querySelectorAll('.sort-year');
+          var lastYear = years.length ? years[years.length - 1].textContent.trim() : null;
+          Array.prototype.slice.call(fetchedSort.children).forEach(function (child) {
+            if (child.classList.contains('sort-year')) {
+              if (child.textContent.trim() === lastYear) return;
+              lastYear = child.textContent.trim();
+            }
+            currentSort.appendChild(child);
+          });
+          var nextBtn = doc.querySelector('.load-more-btn');
+          if (nextBtn && nextBtn.getAttribute('data-next')) {
+            btn.setAttribute('data-next', nextBtn.getAttribute('data-next'));
+            btn.disabled = false;
+            btn.textContent = '查看更多';
+          } else {
+            var wrap = btn.closest('.load-more-wrap');
+            if (wrap) wrap.remove();
+          }
+        })
+        .catch(function () {
+          window.location.href = nextUrl;
+        });
+    });
+  });
   // "More" social icons bubble (mobile): tap ... to show the extra icons.
   document.querySelectorAll('.nav-more-btn').forEach(function (btn) {
     btn.addEventListener('click', function (e) {

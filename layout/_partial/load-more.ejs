@@ -1,0 +1,5 @@
+<% if (page.next) { %>
+  <div class="load-more-wrap">
+    <button type="button" class="load-more-btn" data-next="<%- url_for(page.next_link) %>">查看更多</button>
+  </div>
+<% } %>
