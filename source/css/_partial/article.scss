@@ -207,6 +207,29 @@ $brand-color: #f0534e;
     font-weight: 600;
     font-size: 16px;
     margin-bottom: 10px;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-right: 1px solid #999;
+      border-bottom: 1px solid #999;
+      transform: rotate(45deg);
+      margin-left: 8px;
+      vertical-align: 2px;
+      transition: transform .2s;
+    }
+  }
+  &:not([open]) > .post-toc-title {
+    margin-bottom: 0;
+    &::after {
+      transform: rotate(-45deg);
+    }
   }
   ol {
     margin: 0;
