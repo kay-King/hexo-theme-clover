@@ -26,9 +26,8 @@
     s.setAttribute('data-theme', '<%= theme.giscus.theme %>');
     s.setAttribute('data-lang', '<%= theme.giscus.lang %>');
     box.appendChild(s);
-    // Giscus needs GitHub, which is unreachable from mainland China
-    // without a proxy. If no iframe shows up, say so instead of
-    // spinning forever.
+    // If the iframe never shows up, drop the placeholder and leave
+    // the comment area blank (fail silently, like instapaper).
     var waited = 0;
     var timer = setInterval(function () {
       waited += 500;
@@ -38,7 +37,9 @@
         if (tip) tip.remove();
         clearInterval(timer);
       } else if (waited >= 12000) {
-        if (tip) tip.textContent = '评论加载失败，可能是网络问题（GitHub 在国内需要代理）。';
+        // Giscus needs GitHub, which is unreachable from mainland China
+        // without a proxy. Fail silently (blank) instead of an error.
+        if (tip) tip.remove();
         clearInterval(timer);
       }
     }, 500);
