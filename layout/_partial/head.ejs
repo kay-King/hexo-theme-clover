@@ -39,5 +39,5 @@
   </script>
   <% } %>
   <link rel="stylesheet" href="<%- url_for('css/fonts-google.css') %>">
-  <link rel="stylesheet" href="<%- url_for('css/index.css') %>?v=<%= theme.css_version %>">
+  <link rel="stylesheet" href="<%- url_for('css/index-' + theme.css_version + '.css') %>">
 </head>
