@@ -25,15 +25,19 @@
   <% if (theme.favicon){ %>
     <link rel="icon" href="<%- theme.favicon %>?v=<%= theme.css_version %>">
   <% } %>
+  <% var hasCode = page.content && page.content.indexOf('<pre') !== -1; %>
+  <% if (hasCode) { %>
   <link rel="stylesheet" href="//cdn.bootcss.com/highlight.js/11.9.0/styles/<%= (theme.highlight && theme.highlight.theme) || 'github' %>.min.css">
-  <script src="//cdn.bootcss.com/highlight.js/11.9.0/highlight.min.js"></script>
+  <script defer src="//cdn.bootcss.com/highlight.js/11.9.0/highlight.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', (event) => {
+      if (typeof hljs === 'undefined') return;
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightElement(block);
       });
     });
   </script>
+  <% } %>
   <link rel="stylesheet" href="<%- url_for('css/fonts-google.css') %>">
   <link rel="stylesheet" href="<%- url_for('css/index.css') %>?v=<%= theme.css_version %>">
 </head>

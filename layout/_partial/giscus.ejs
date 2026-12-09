@@ -1,19 +1,56 @@
 <% if (theme.giscus && theme.giscus.enable) { %>
-<section class="comments">
-  <script src="https://giscus.app/client.js"
-    data-repo="<%= theme.giscus.repo %>"
-    data-repo-id="<%= theme.giscus.repo_id %>"
-    data-category="<%= theme.giscus.category %>"
-    data-category-id="<%= theme.giscus.category_id %>"
-    data-mapping="<%= theme.giscus.mapping %>"
-    data-strict="0"
-    data-reactions-enabled="<%= theme.giscus.reactions_enabled %>"
-    data-emit-metadata="0"
-    data-input-position="<%= theme.giscus.input_position %>"
-    data-theme="<%= theme.giscus.theme %>"
-    data-lang="<%= theme.giscus.lang %>"
-    crossorigin="anonymous"
-    async>
-  </script>
+<section class="comments" id="comments">
+  <div class="giscus-placeholder">正在加载评论……</div>
 </section>
+<script>
+(function () {
+  var box = document.getElementById('comments');
+  if (!box) return;
+  var loaded = false;
+  function loadGiscus() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.setAttribute('crossorigin', 'anonymous');
+    s.setAttribute('data-repo', '<%= theme.giscus.repo %>');
+    s.setAttribute('data-repo-id', '<%= theme.giscus.repo_id %>');
+    s.setAttribute('data-category', '<%= theme.giscus.category %>');
+    s.setAttribute('data-category-id', '<%= theme.giscus.category_id %>');
+    s.setAttribute('data-mapping', '<%= theme.giscus.mapping %>');
+    s.setAttribute('data-strict', '0');
+    s.setAttribute('data-reactions-enabled', '<%= theme.giscus.reactions_enabled %>');
+    s.setAttribute('data-emit-metadata', '0');
+    s.setAttribute('data-input-position', '<%= theme.giscus.input_position %>');
+    s.setAttribute('data-theme', '<%= theme.giscus.theme %>');
+    s.setAttribute('data-lang', '<%= theme.giscus.lang %>');
+    box.appendChild(s);
+    // Giscus needs GitHub, which is unreachable from mainland China
+    // without a proxy. If no iframe shows up, say so instead of
+    // spinning forever.
+    var waited = 0;
+    var timer = setInterval(function () {
+      waited += 500;
+      var frame = box.querySelector('iframe.giscus-frame');
+      var tip = box.querySelector('.giscus-placeholder');
+      if (frame) {
+        if (tip) tip.remove();
+        clearInterval(timer);
+      } else if (waited >= 12000) {
+        if (tip) tip.textContent = '评论加载失败，可能是网络问题（GitHub 在国内需要代理）。';
+        clearInterval(timer);
+      }
+    }, 500);
+  }
+  if ('IntersectionObserver' in window) {
+    var ob = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { loadGiscus(); ob.disconnect(); }
+    }, { rootMargin: '200px' });
+    ob.observe(box);
+  } else {
+    loadGiscus();
+  }
+})();
+</script>
 <% } %>
