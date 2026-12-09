@@ -260,6 +260,15 @@
   }
 }
 
+/* Mobile: the meta line is single-line with ellipsis, so at most two
+   tags fit. Hide the 3rd tag onwards on phones instead of letting it
+   truncate mid-tag. Desktop keeps all tags. */
+@media screen and (max-width: 600px) {
+  .sort-item-tags a:nth-child(n+3) {
+    display: none;
+  }
+}
+
 /* "查看更多" (category / tag pages): a divider line above a centred
    button that loads the next page inline instead of paginating. */
 .load-more-wrap {
