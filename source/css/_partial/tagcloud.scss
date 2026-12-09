@@ -169,6 +169,17 @@
 .cat-switcher-wrap.is-expanded .cat-switcher-more {
   display: none;
 }
+/* Desktop: plenty of room, show every item in order with wrapping.
+   No folding, no "全部"/"收起" buttons (those are mobile-only). */
+@media screen and (min-width: 769px) {
+  .cat-switcher-wrap .cat-switcher-item--rest {
+    display: inline-block;
+  }
+  .cat-switcher-wrap .cat-switcher-more,
+  .cat-switcher-wrap .cat-switcher-collapse {
+    display: none !important;
+  }
+}
 
 .sort {
   margin-top: 8px;
